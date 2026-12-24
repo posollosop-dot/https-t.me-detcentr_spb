@@ -153,9 +153,37 @@ textarea.inp{resize:vertical;min-height:64px}
 .final .tel-big{display:inline-block;margin-top:16px;font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--gold2);text-decoration:none}
 .final .btn{margin-top:16px}
 
-/* owner */
-#ownerPanel{display:none;margin-top:30px}
-body[data-role="owner"] #ownerPanel{display:block}
+/* owner + site/cabinet switch */
+#ownerPanel{display:none;margin-top:14px}
+body[data-role="owner"][data-view="cabinet"] #ownerPanel{display:flex;flex-direction:column}
+body[data-role="owner"][data-view="cabinet"] .wrap>*:not(#ownerPanel){display:none!important}
+body[data-role="owner"]{padding-bottom:88px}
+body[data-role="owner"] #toast{bottom:96px}
+.op-orders-card{order:4}
+.op-push-card{order:5}
+.op-services-card{order:6}
+.op-card{scroll-margin-top:84px}
+#viewSwitch{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;max-width:560px;margin:0 auto;background:rgba(22,40,63,.97);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px;box-shadow:0 16px 40px rgba(14,27,48,.38);backdrop-filter:blur(10px)}
+body[data-role="owner"] #viewSwitch{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#viewSwitch button{position:relative;border-radius:99px;min-height:52px;padding:10px 12px;font-size:16px;font-weight:900;color:#fff;background:transparent;display:flex;align-items:center;justify-content:center;gap:8px}
+#viewSwitch button.active{background:var(--gold);color:#fff;box-shadow:0 8px 20px rgba(185,138,47,.45)}
+#viewSwitch button:active{transform:scale(.98)}
+.view-badge{position:absolute;top:6px;right:14px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#C0392B;color:#fff;font-size:12px;font-weight:900;display:none;align-items:center;justify-content:center;border:2px solid #16283F}
+.view-badge.show{display:flex}
+.head-cabinet{display:none;align-items:center;gap:6px;background:var(--navy);color:#fff;font-weight:800;font-size:13.5px;border-radius:8px;padding:10px 13px;white-space:nowrap;box-shadow:0 6px 16px rgba(22,40,63,.25)}
+body[data-role="client"] .head-cabinet{display:inline-flex}
+.quick-panel{border:1.5px solid var(--gold);background:linear-gradient(135deg,#fff,#FBF3DF)}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.quick-btn{min-height:52px;border-radius:8px;padding:12px;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.quick-btn.push{background:var(--gold);color:#fff;box-shadow:0 10px 22px rgba(185,138,47,.35)}
+.quick-btn.dark{background:var(--navy);color:#fff}
+.quick-btn.light{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+.quick-btn:active{transform:scale(.98)}
+.quick-btn:disabled{opacity:.55}
+.quick-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qstat{background:var(--navy);color:#fff;border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:800}
+.qstat.red{background:#C0392B}
+@media(max-width:560px){.head-call .hc-txt{display:none}.head-call{padding:9px 11px}.head-cabinet{padding:9px 11px;font-size:12.5px}.logo-t b{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.role-chip{padding:6px 9px;font-size:11px}.quick-btn{font-size:13.5px;padding:12px 8px}}
 .op-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;margin-top:16px;box-shadow:0 10px 26px rgba(22,40,63,.06)}
 .op-card h2{font-size:19px}
 .op-sub{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.55}
@@ -225,7 +253,7 @@ body[data-role="owner"] #ownerPanel{display:block}
 footer{margin-top:34px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.65}
 </style>
 </head>
-<body data-role="client">
+<body data-role="client" data-view="site">
 
 <!-- ===== splash ===== -->
 <div id="splash">
@@ -275,7 +303,8 @@ footer{margin-top:34px;text-align:center;font-size:12.5px;color:var(--mut);line-
     </a>
     <div class="head-spacer"></div>
     <span class="role-chip">👑 Владелец <button id="exitOwner" title="Выйти из кабинета владельца">выйти</button></span>
-    <a class="head-call" id="headCall" href="tel:+79213933943">📞 Позвонить</a>
+    <button class="head-cabinet" id="headCabinet" type="button">🔐 Кабинет</button>
+    <a class="head-call" id="headCall" href="tel:+79213933943"><span aria-hidden="true">📞</span><span class="hc-txt"> Позвонить</span></a>
   </div>
 </header>
 
@@ -395,16 +424,31 @@ footer{margin-top:34px;text-align:center;font-size:12.5px;color:var(--mut);line-
   <!-- ===== owner cabinet ===== -->
   <section id="ownerPanel">
     <h2 class="sec-t">👑 Кабинет Ирины</h2>
-    <p class="sec-s">Всё, что вы меняете здесь, автоматически сохраняется и сразу показывается родителям на сайте. Заявки приходят пушем на телефон и в Telegram (настройка ниже) и дублируются в этот список.</p>
+    <p class="sec-s">Вы уже в кабинете — листать вниз не нужно. Заявки и быстрые действия с пушем — сверху. Внизу экрана кнопка переключает режимы: «🌐 Сайт» для проверки витрины и «👑 Кабинет» для работы.</p>
 
-    <div class="op-card">
+    <div class="op-card quick-panel">
+      <h2>⚡ Быстрые действия</h2>
+      <p class="op-sub">Главное на телефоне Ирины: пуш, заявки и проверка связи — в один тап.</p>
+      <div class="quick-stats"><span class="qstat red" id="qNewCount">Новых заявок: 0</span><span class="qstat" id="qTotalCount">Всего заявок: 0</span><span class="qstat" id="qPushState">Пуш: проверка…</span></div>
+      <div class="quick-grid">
+        <button class="quick-btn push" id="wpQuickToggle" type="button">🔔 Пуш на этом телефоне</button>
+        <button class="quick-btn dark" id="wpQuickTest" type="button">🔔 Тест пуша</button>
+        <button class="quick-btn light" id="tgQuickTest" type="button">✈️ Тест Telegram</button>
+        <button class="quick-btn light" id="goOrdersBtn" type="button">📥 Заявки</button>
+        <button class="quick-btn light" id="goServicesBtn" type="button">🧩 Услуги</button>
+        <button class="quick-btn light" id="goPushSettingsBtn" type="button">⚙️ Настройки пуша</button>
+      </div>
+      <p class="note lft" id="wpQuickStatus" style="margin-top:10px">Откройте сайт с главного экрана телефона и включите пуш — заявки будут приходить уведомлениями.</p>
+    </div>
+
+    <div class="op-card op-services-card" id="opSvcCard">
       <h2>🧩 Услуги и направления на сайте</h2>
       <p class="op-sub">Название, возраст, описание и цена (текстом, например «от 8 000 ₽/мес» — пусто = без цены).</p>
       <div id="opSvcList"></div>
       <button class="add-btn" id="opSvcAddBtn" type="button">+ Добавить направление</button>
     </div>
 
-    <div class="op-card">
+    <div class="op-card op-push-card" id="opPushCard">
       <h2>🔔 Заявки Ирине — куда отправлять</h2>
       <p class="op-sub">Когда родитель оставляет заявку на сайте, она автоматически уходит сюда. Настройте оба канала — Telegram и пуш.</p>
       <div class="hint-box">
@@ -444,7 +488,7 @@ footer{margin-top:34px;text-align:center;font-size:12.5px;color:var(--mut);line-
       <button class="mini-btn" id="opLock" type="button">🔒 Запереть кабинет</button>
     </div>
 
-    <div class="op-card">
+    <div class="op-card op-orders-card" id="opOrdersCard">
       <h2>📥 Заявки родителей <span id="ordersCount" style="color:var(--mut);font-size:14px"></span></h2>
       <div id="ordersList"></div>
     </div>
@@ -452,6 +496,11 @@ footer{margin-top:34px;text-align:center;font-size:12.5px;color:var(--mut);line-
 
   <footer id="siteFooter"></footer>
 </div>
+
+<nav id="viewSwitch" aria-label="Переключение: сайт или кабинет">
+  <button id="viewSiteBtn" type="button">🌐 Сайт</button>
+  <button id="viewCabinetBtn" type="button">👑 Кабинет <span class="view-badge" id="viewNewBadge">0</span></button>
+</nav>
 
 <div id="toast"></div>
 
@@ -528,18 +577,30 @@ function deliverLead(o){
 }
 
 /* ---------- role / entry ---------- */
+function setView(v){
+  if(document.body.getAttribute("data-role") !== "owner") v = "site";
+  document.body.setAttribute("data-view", v);
+  var sb = document.getElementById("viewSiteBtn");
+  var cb = document.getElementById("viewCabinetBtn");
+  if(sb) sb.classList.toggle("active", v === "site");
+  if(cb) cb.classList.toggle("active", v === "cabinet");
+  window.scrollTo({top:0});
+}
+function scrollToId(id){ var el = document.getElementById(id); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); }
 function setRole(r){
   ui.role = r;
   document.body.setAttribute("data-role", r);
   document.getElementById("entry").classList.add("hide");
-  if(r==="owner"){ renderOwnerEditors(); renderOrders(); toast("Кабинет владельца открыт 👑"); }
-  window.scrollTo({top:0});
+  if(r==="owner"){ renderOwnerEditors(); renderOrders(); setView("cabinet"); toast("Кабинет Ирины открыт — заявки и пуши сверху 👑"); }
+  else { setView("site"); }
 }
 document.getElementById("enterClient").addEventListener("click", function(){ setRole("client"); });
 document.getElementById("exitOwner").addEventListener("click", function(){
-  ui.role="client"; document.body.setAttribute("data-role","client");
+  ui.role="client"; document.body.setAttribute("data-role","client"); setView("site");
   document.getElementById("entry").classList.remove("hide"); window.scrollTo({top:0});
 });
+document.getElementById("viewSiteBtn").addEventListener("click", function(){ setView("site"); });
+document.getElementById("viewCabinetBtn").addEventListener("click", function(){ setView("cabinet"); });
 
 /* ---------- services storefront ---------- */
 function activeServices(){ return S.services.map(function(s,i){ return {s:s, i:i}; }).filter(function(x){ return x.s.active !== false; }); }
@@ -690,14 +751,31 @@ function wpSupported(){ return ("serviceWorker" in navigator) && ("PushManager" 
 async function renderWpStatus(){
   var el = document.getElementById("wpStatus");
   var btn = document.getElementById("wpToggle");
-  if(!el) return;
-  if(!wpSupported()){ el.textContent = "⚠️ Этот браузер не поддерживает Web Push. На iPhone нужен iOS 16.4+ и сайт, добавленный на главный экран."; if(btn) btn.disabled = true; return; }
+  var qbtn = document.getElementById("wpQuickToggle");
+  var qstate = document.getElementById("qPushState");
+  var qnote = document.getElementById("wpQuickStatus");
+  if(!el && !qbtn) return;
+  if(!wpSupported()){
+    var msg = "⚠️ Этот браузер не поддерживает Web Push. На iPhone нужен iOS 16.4+ и сайт, добавленный на главный экран.";
+    if(el) el.textContent = msg;
+    if(qnote) qnote.textContent = msg;
+    if(btn) btn.disabled = true;
+    if(qbtn){ qbtn.disabled = true; qbtn.textContent = "🔕 Пуш недоступен в этом браузере"; }
+    if(qstate) qstate.textContent = "Пуш: недоступен";
+    return;
+  }
   try{
     var reg = await navigator.serviceWorker.getRegistration();
     var sub = reg ? await reg.pushManager.getSubscription() : null;
-    el.textContent = sub ? "✅ Пуш на этом устройстве ВКЛЮЧЁН — заявки будут прилетать уведомлениями." : "🔕 Пуш на этом устройстве выключен.";
+    if(el) el.textContent = sub ? "✅ Пуш на этом устройстве ВКЛЮЧЁН — заявки будут прилетать уведомлениями." : "🔕 Пуш на этом устройстве выключен.";
+    if(qnote) qnote.textContent = sub ? "✅ Пуш включён: новые заявки придут уведомлением на этот телефон." : "Нажмите кнопку пуша выше, откройте сайт с главного экрана и разрешите уведомления.";
     if(btn){ btn.disabled = false; btn.textContent = sub ? "🔕 Выключить пуш на этом устройстве" : "🔔 Включить пуш на этом телефоне"; }
-  }catch(e){ el.textContent = "Не удалось проверить статус пуша."; }
+    if(qbtn){ qbtn.disabled = false; qbtn.textContent = sub ? "🔕 Выключить пуш" : "🔔 Пуш на этом телефоне"; }
+    if(qstate) qstate.textContent = sub ? "Пуш: включён" : "Пуш: выключен";
+  }catch(e){
+    if(el) el.textContent = "Не удалось проверить статус пуша.";
+    if(qstate) qstate.textContent = "Пуш: ошибка проверки";
+  }
 }
 document.getElementById("wpToggle").addEventListener("click", async function(){
   if(!wpSupported()){ toast("Браузер не поддерживает пуш", true); return; }
@@ -750,7 +828,7 @@ function unlockCabinet(){
 }
 function lockCabinet(){
   try{ sessionStorage.removeItem("detcentr_unlocked"); }catch(e){}
-  ui.role = "client"; document.body.setAttribute("data-role", "client");
+  ui.role = "client"; document.body.setAttribute("data-role", "client"); setView("site");
   document.getElementById("entry").classList.remove("hide");
   window.scrollTo({top:0});
 }
@@ -770,6 +848,16 @@ function closeGate(){
   document.getElementById("gatePass2").value = "";
 }
 document.getElementById("enterOwner").addEventListener("click", function(){ if(isUnlocked()) setRole("owner"); else openGate(); });
+document.getElementById("headCabinet").addEventListener("click", function(){ if(isUnlocked()) setRole("owner"); else openGate(); });
+(function(){
+  var q;
+  q = document.getElementById("wpQuickToggle"); if(q) q.addEventListener("click", function(){ document.getElementById("wpToggle").click(); });
+  q = document.getElementById("wpQuickTest"); if(q) q.addEventListener("click", function(){ document.getElementById("wpTest").click(); });
+  q = document.getElementById("tgQuickTest"); if(q) q.addEventListener("click", function(){ document.getElementById("opTestTg").click(); });
+  q = document.getElementById("goOrdersBtn"); if(q) q.addEventListener("click", function(){ scrollToId("opOrdersCard"); });
+  q = document.getElementById("goServicesBtn"); if(q) q.addEventListener("click", function(){ scrollToId("opSvcCard"); });
+  q = document.getElementById("goPushSettingsBtn"); if(q) q.addEventListener("click", function(){ scrollToId("opPushCard"); });
+})();
 document.getElementById("gateForm").addEventListener("submit", function(e){
   e.preventDefault();
   var pw = document.getElementById("gatePass").value;
@@ -817,7 +905,11 @@ function dlvBadges(o){
 function renderOrdersCount(){
   var el = document.getElementById("ordersCount");
   var n = S.orders.filter(function(o){return o.status==="new";}).length;
-  el.textContent = S.orders.length ? ("· всего " + S.orders.length + ", новых " + n) : "";
+  if(el) el.textContent = S.orders.length ? ("· всего " + S.orders.length + ", новых " + n) : "";
+  var badge = document.getElementById("viewNewBadge");
+  if(badge){ badge.textContent = String(n); badge.classList.toggle("show", n > 0); }
+  var qn = document.getElementById("qNewCount"); if(qn) qn.textContent = "Новых заявок: " + n;
+  var qt = document.getElementById("qTotalCount"); if(qt) qt.textContent = "Всего заявок: " + S.orders.length;
 }
 function renderOrders(){
   renderOrdersCount();
@@ -843,6 +935,7 @@ function renderOrders(){
 renderServices();
 renderContacts();
 renderOrdersCount();
+setView("site");
 if(wpSupported()){ navigator.serviceWorker.register("/sw.js").catch(function(){}); }
 setTimeout(function(){ document.getElementById("splash").classList.add("hide"); }, 1100);
 </script>
