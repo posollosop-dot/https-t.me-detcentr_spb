@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧲</text></svg>">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#F7F5F0;--card:#fff;--ink:#14243E;--mut:#5D6B82;--navy:#16283F;--navy2:#2C4A73;--gold:#B98A2F;--gold2:#D4AF5E;--soft:#F3EEE2;--line:#E3DCCB;--red:#B23A2E;--green:#1E7A46;--amber:#C07A12;--radius:10px}
+:root{--radius:6px;--bg:#FAF7F2;--card:#FFFFFF;--ink:#122334;--mut:#5B6B7C;--navy:#16324F;--navy2:#234A6B;--gold:#B98A2F;--gold2:#D9B36A;--soft:#F1EBDD;--line:#E2DCD0;--headbg:rgba(250,247,242,.94);--red:#B23A2E;--green:#1E7A46;--amber:#B97A16;--accent:#2F6B5E}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 input,select,textarea{font-family:inherit}
@@ -24,21 +24,21 @@ svg.ic{width:20px;height:20px;flex:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
 /* splash + entry */
-#splash{position:fixed;inset:0;z-index:200;background:#0E1B30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;transition:opacity .5s}
+#splash{position:fixed;inset:0;z-index:200;background:#122334;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;transition:opacity .5s}
 #splash.hide{opacity:0;pointer-events:none}
 #splash img{width:118px;height:118px;border-radius:16px;object-fit:cover;border:2px solid rgba(255,255,255,.3)}
 #splash .s-t{font-family:Georgia,serif;letter-spacing:.05em;font-size:17px;text-align:center;padding:0 16px}
 #splash .s-bar{width:130px;height:4px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
 #splash .s-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--gold),var(--gold2));animation:sw 1s infinite ease-in-out}
 @keyframes sw{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
-#entry{position:fixed;inset:0;z-index:100;background:linear-gradient(165deg,#0E1B30,#1B3358 62%,#6E571F);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+#entry{position:fixed;inset:0;z-index:100;background:linear-gradient(165deg,#122334,#1D3D5C 72%);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 #entry.hide{display:none}
 .entry-card{max-width:480px;width:100%;color:#fff;text-align:center}
 .entry-card img.big{width:148px;height:148px;border-radius:14px;object-fit:cover;margin:0 auto 16px;display:block;border:2px solid rgba(255,255,255,.35);box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .entry-card h1{font-size:28px;line-height:1.2}
 .entry-card p{opacity:.88;font-size:14px;margin-top:10px;line-height:1.6}
 .entry-btns{display:flex;flex-direction:column;gap:10px;margin-top:24px}
-.entry-btn{border-radius:10px;padding:16px;font-weight:800;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.entry-btn{border-radius:8px;padding:16px;font-weight:800;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
 .entry-btn.main{background:var(--gold);color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .entry-btn.glass{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28)}
 .entry-btn small{font-weight:600;opacity:.75;font-size:12px}
@@ -47,7 +47,7 @@ h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
 header.site{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .head-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
-.logo-badge{width:46px;height:46px;border-radius:10px;overflow:hidden;flex:none;border:1px solid var(--line);background:#fff}
+.logo-badge{width:46px;height:46px;border-radius:8px;overflow:hidden;flex:none;border:1px solid var(--line);background:#fff}
 .logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
 .logo-t{line-height:1.15}
 .logo-t b{font-family:Georgia,serif;font-size:16px;letter-spacing:.02em;display:block;white-space:nowrap}
@@ -56,7 +56,7 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.94);ba
 .site-nav a{text-decoration:none;opacity:.85}
 .site-nav a:hover{opacity:1;color:var(--gold)}
 .head-spacer{flex:1}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:12px 18px;font-weight:800;font-size:14.5px;text-decoration:none;transition:.15s;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:6px;padding:12px 18px;font-weight:800;font-size:14.5px;text-decoration:none;transition:.15s;justify-content:center}
 .btn:active{transform:scale(.97)}
 .btn-gold{background:var(--gold);color:#fff;box-shadow:0 10px 22px rgba(185,138,47,.35)}
 .btn-gold:hover{background:#A67C28}
@@ -66,37 +66,42 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.94);ba
 @media(max-width:900px){.site-nav{display:none}}
 @media(max-width:560px){.logo-t span{display:none}.logo-t b{font-size:14px;max-width:150px;overflow:hidden;text-overflow:ellipsis}header.site .mini-btn{display:none}}
 /* public hero / sections */
-.hero{margin-top:20px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#0E1B30,#1B3358 58%,#2C4A73);color:#fff;display:grid;grid-template-columns:1.25fr .75fr}
-.hero-main{padding:44px 38px}
+.hero{margin-top:22px;border-radius:6px;overflow:hidden;background:#122334;color:#fff;display:grid;grid-template-columns:1.05fr .95fr;min-height:480px}
+.hero-main{padding:54px 48px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero-main:before{content:"";position:absolute;width:460px;height:460px;border:1px solid rgba(217,179,106,.16);border-radius:50%;right:-190px;top:-170px}
+.hero-main:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-90px;top:-70px}
 .eyebrow{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);font-weight:700}
-.hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.13;margin-top:12px}
-.hero p{margin-top:14px;font-size:15.5px;opacity:.92;line-height:1.65;max-width:560px}
-.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.hero-side{padding:22px;background:rgba(255,255,255,.06);border-left:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:16px}
-.hero-side img.main-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.25)}
-.dir-mini{background:#fff;color:var(--ink);border-radius:8px;padding:16px}
-.dir-mini b{font-family:Georgia,serif;font-size:17px}
-.dir-mini span{display:block;font-size:12px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
-.dir-mini .links{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.dir-mini a{display:flex;justify-content:center;border-radius:8px;padding:11px;font-weight:800;font-size:14px;text-decoration:none;color:#fff}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.01em;margin-top:14px;position:relative;z-index:1}
+.hero p{margin-top:16px;font-size:16px;opacity:.92;line-height:1.65;max-width:540px;position:relative;z-index:1}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
+.hero-facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
+.hero-facts span{border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700}
+.hero-side{position:relative;min-height:340px}
+.hero-side img.main-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dir-mini{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(255,255,255,.97);color:var(--ink);border-radius:6px;padding:16px 18px;box-shadow:0 18px 40px rgba(10,25,40,.28)}
+.dir-mini b{font-family:Georgia,serif;font-size:18px}
+.dir-mini span{display:block;font-size:12px;color:var(--mut);letter-spacing:.04em;margin-top:2px}
+.dir-mini .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dir-mini a{display:inline-flex;justify-content:center;border-radius:6px;padding:11px 14px;font-weight:800;font-size:13.5px;text-decoration:none;color:#fff}
 .dir-mini a.call{background:var(--navy)} .dir-mini a.tg{background:#2A7FD4}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.hero-main{padding:32px 22px}.hero-side{border-left:0;border-top:1px solid rgba(255,255,255,.14)}}
-.trust{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.dir-mini a.btn-ghost{color:var(--navy);background:#EEF2F5;border:1px solid var(--line)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero-main{padding:38px 24px}.hero-side{min-height:300px}}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .trust .t{padding:18px 16px;border-right:1px solid var(--line)}
 .trust .t:last-child{border-right:0}
 .trust .tn{font-family:Georgia,serif;font-size:21px;color:var(--gold);font-weight:700}
 .trust b{display:block;font-size:14.5px;margin-top:4px}
 .trust span{font-size:12.5px;color:var(--mut);line-height:1.45;display:block;margin-top:3px}
 @media(max-width:820px){.trust{grid-template-columns:1fr 1fr}.trust .t{border-bottom:1px solid var(--line)}}
-.sec{margin-top:52px}
-.sec-t{font-size:28px}
+.sec{margin-top:66px}
+.sec-t{font-size:34px;letter-spacing:-.01em}
 .sec-s{font-size:14.5px;color:var(--mut);line-height:1.6;max-width:720px;margin-top:8px}
 .rule{width:52px;height:3px;background:var(--gold);border-radius:2px;margin-top:12px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 @media(max-width:960px){.grid-cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.grid-cards{grid-template-columns:1fr}}
-.pcard{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 10px 26px rgba(22,40,63,.05);display:flex;flex-direction:column}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 10px 26px rgba(22,40,63,.05);display:flex;flex-direction:column}
 .pcard .ph{aspect-ratio:16/9;background:linear-gradient(135deg,#ECDFC4,#D9C69A);display:flex;align-items:center;justify-content:center;color:#7A5E1E;font-family:Georgia,serif;font-size:34px;position:relative}
 .pcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .pcard .ph .st-chip{position:absolute;top:10px;left:10px}
@@ -109,50 +114,73 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.94);ba
 .meta-list b{color:var(--mut);font-weight:600}
 .price-big{font-family:Georgia,serif;font-size:18px;font-weight:700;color:var(--navy)}
 .pcard .btn{margin-top:12px}
-.tcard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;gap:16px;align-items:flex-start}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;gap:16px;align-items:flex-start}
 .avatar-c{width:76px;height:76px;border-radius:50%;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:24px;flex:none;overflow:hidden}
 .avatar-c img{width:100%;height:100%;object-fit:cover}
 .tcard h3{font-size:18px}.tcard .spec{color:var(--gold);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
 .tcard p{font-size:13.5px;color:var(--mut);margin-top:7px;line-height:1.55}
-.empty{border:1.5px dashed var(--line);border-radius:8px;padding:28px 20px;text-align:center;color:var(--mut);background:rgba(255,255,255,.6);font-size:14px}
+.empty{border:1.5px dashed var(--line);border-radius:6px;padding:28px 20px;text-align:center;color:var(--mut);background:rgba(255,255,255,.6);font-size:14px}
 .sched-day{margin-top:18px}
 .sched-day h3{font-size:17px}
 .sched-day h3 span{color:var(--mut);font-family:inherit;font-size:13px;font-weight:600}
-.lrow{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:13px 16px;margin-top:8px;flex-wrap:wrap}
+.lrow{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:13px 16px;margin-top:8px;flex-wrap:wrap}
 .lrow .time{font-family:Georgia,serif;font-weight:700;font-size:16px;color:var(--navy);min-width:108px}
 .lrow .what{flex:1;min-width:180px}.lrow .what b{display:block;font-size:14.5px}.lrow .what span{font-size:12.5px;color:var(--mut)}
-.price-row{display:flex;justify-content:space-between;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:15px 18px;margin-top:8px;align-items:center}
+.price-row{display:flex;justify-content:space-between;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:15px 18px;margin-top:8px;align-items:center}
 .price-row b{font-size:15px}.price-row span{font-size:13px;color:var(--mut);display:block}
 .price-row .pv{font-family:Georgia,serif;font-weight:700;color:var(--navy);white-space:nowrap}
 .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:20px}
 @media(max-width:820px){.about-grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;box-shadow:0 10px 26px rgba(22,40,63,.05)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;box-shadow:0 10px 26px rgba(22,40,63,.05)}
 .card h2{font-size:20px;margin-bottom:8px}
 .card .sub{font-size:14px;color:var(--mut);line-height:1.65}
 .facts{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:11px}
 .facts li{display:flex;gap:10px;font-size:14px;line-height:1.55;align-items:flex-start}
 .facts li>b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;font-family:Georgia,serif;border:1px solid var(--line)}
 .contacts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.cbtn{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:8px;padding:13px;font-weight:800;font-size:15px;text-decoration:none;color:#fff}
+.cbtn{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:6px;padding:13px;font-weight:800;font-size:15px;text-decoration:none;color:#fff}
 .cbtn.call{background:var(--navy)}.cbtn.tg{background:#2A7FD4}.cbtn.chan{background:var(--gold)}
 .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 @media(max-width:640px){.booking-grid{grid-template-columns:1fr}}
 label.fl{display:block;font-size:13px;font-weight:700;margin:15px 0 6px}
 label.fl span{color:var(--mut);font-weight:500}
-.inp{width:100%;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:12px 14px;font-size:15px;outline:none;transition:.2s}
+.inp{width:100%;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:12px 14px;font-size:15px;outline:none;transition:.2s}
 .inp:focus{border-color:var(--gold)}
 textarea.inp{resize:vertical;min-height:72px}
-.cta{width:100%;margin-top:18px;border-radius:8px;padding:15px;font-size:16px;font-weight:800;color:#fff;background:var(--gold);box-shadow:0 10px 22px rgba(185,138,47,.35);transition:.15s}
+.cta{width:100%;margin-top:18px;border-radius:6px;padding:15px;font-size:16px;font-weight:800;color:#fff;background:var(--gold);box-shadow:0 10px 22px rgba(185,138,47,.35);transition:.15s}
 .cta:hover{background:#A67C28}.cta:active{transform:scale(.98)}
 .note{font-size:12.5px;color:var(--mut);line-height:1.55}
 .note.lft{text-align:left}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 @media(max-width:760px){.steps{grid-template-columns:1fr}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
 .step .sn{font-family:Georgia,serif;font-size:30px;color:var(--gold);font-weight:700;line-height:1}
 .step b{display:block;margin-top:8px;font-size:15.5px}.step p{font-size:13.5px;color:var(--mut);line-height:1.55;margin-top:5px}
-.success-box{border:1.5px solid var(--green);background:#EDF7F0;border-radius:8px;padding:18px;margin-top:16px;font-size:14.5px}
+.success-box{border:1.5px solid var(--green);background:#EDF7F0;border-radius:6px;padding:18px;margin-top:16px;font-size:14.5px}
 footer.site{margin:44px 0 0;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.65;padding-bottom:34px}
+/* age groups + dashboard charts + parent banner */
+.age-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+@media(max-width:760px){.age-grid{grid-template-columns:1fr}}
+.age-card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.age-card img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
+.age-card .bd{padding:22px}
+.age-card h3{font-size:23px;margin-top:10px}
+.age-card p{font-size:14px;color:var(--mut);line-height:1.65;margin-top:8px}
+.age-card .btn{margin-top:16px;align-self:flex-start}
+.bars-wrap{margin-top:14px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;border-bottom:1.5px solid var(--line);padding-top:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bar{background:var(--navy);border-radius:4px 4px 0 0;min-height:2px;transition:.3s}
+.bar.gold{background:var(--accent)}
+.bars-labels{display:flex;gap:10px;margin-top:8px}
+.bars-labels span{flex:1;text-align:center;font-size:11.5px;color:var(--mut);font-weight:700}
+.occ-row{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.occ-row:last-child{border-bottom:0}
+.occ-track{height:9px;background:var(--soft);border-radius:99px;overflow:hidden}
+.occ-fill{height:100%;background:var(--accent);border-radius:99px}
+.next-banner{background:var(--navy);color:#fff;border-radius:6px;padding:18px 20px;margin-top:14px}
+.next-banner b{font-family:Georgia,serif;font-size:18px;display:block}
+.next-banner span{font-size:13.5px;opacity:.85}
 /* ===== workspace shell ===== */
 #appScreen{position:fixed;inset:0;z-index:80;background:var(--bg);display:none}
 body[data-app="parent"] #appScreen,body[data-app="teacher"] #appScreen,body[data-app="director"] #appScreen{display:flex}
@@ -163,7 +191,7 @@ body[data-app="parent"] #siteScreen,body[data-app="teacher"] #siteScreen,body[da
 .ws-brand b{font-family:Georgia,serif;font-size:15px;display:block;line-height:1.2}
 .ws-brand span{font-size:11px;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
 .ws-nav{display:flex;flex-direction:column;gap:4px;margin-top:16px}
-.ws-nav button{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:8px;font-size:14px;font-weight:700;color:rgba(255,255,255,.82);text-align:left;position:relative}
+.ws-nav button{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:6px;font-size:14px;font-weight:700;color:rgba(255,255,255,.82);text-align:left;position:relative}
 .ws-nav button:hover{background:rgba(255,255,255,.08);color:#fff}
 .ws-nav button.active{background:var(--gold);color:#fff}
 .ws-nav .nbadge{margin-left:auto;background:var(--red);color:#fff;min-width:21px;height:21px;border-radius:99px;font-size:11px;font-weight:900;display:none;align-items:center;justify-content:center;padding:0 6px}
@@ -179,11 +207,11 @@ body[data-app="parent"] #siteScreen,body[data-app="teacher"] #siteScreen,body[da
 .ws-bottom{display:none}
 @media(max-width:860px){.ws-side{display:none}.ws-content{padding:16px 14px 96px}.ws-top{padding:12px 14px}
 .ws-bottom{display:flex;position:absolute;left:0;right:0;bottom:0;background:rgba(22,40,63,.97);padding:6px 6px calc(6px + env(safe-area-inset-bottom));overflow-x:auto;gap:4px;z-index:30}
-.ws-bottom button{flex:1 0 auto;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(255,255,255,.75);font-size:10.5px;font-weight:800;padding:7px 6px;border-radius:8px;position:relative}
+.ws-bottom button{flex:1 0 auto;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(255,255,255,.75);font-size:10.5px;font-weight:800;padding:7px 6px;border-radius:6px;position:relative}
 .ws-bottom button.active{background:var(--gold);color:#fff}
 .ws-bottom .nbadge{position:absolute;top:2px;right:8px;background:var(--red);color:#fff;min-width:18px;height:18px;border-radius:99px;font-size:10px;font-weight:900;display:none;align-items:center;justify-content:center;padding:0 5px}
 .ws-bottom .nbadge.show{display:flex}}
-.mini-btn{background:var(--soft);border:1.5px solid var(--line);color:var(--ink);border-radius:8px;padding:10px 15px;font-weight:800;font-size:13.5px;display:inline-flex;align-items:center;gap:7px}
+.mini-btn{background:var(--soft);border:1.5px solid var(--line);color:var(--ink);border-radius:6px;padding:10px 15px;font-weight:800;font-size:13.5px;display:inline-flex;align-items:center;gap:7px}
 .mini-btn:active{transform:scale(.97)}
 .mini-btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
 .mini-btn.gold{background:var(--gold);color:#fff;border-color:var(--gold)}
@@ -193,17 +221,17 @@ body[data-app="parent"] #siteScreen,body[data-app="teacher"] #siteScreen,body[da
 .toolbar .sp{flex:1}
 .search-inp{max-width:300px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.ecard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:17px;box-shadow:0 8px 22px rgba(22,40,63,.05)}
+.ecard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:17px;box-shadow:0 8px 22px rgba(22,40,63,.05)}
 .ecard h3{font-size:16.5px;line-height:1.3}
 .ecard .sub{font-size:13px;color:var(--mut);margin-top:5px;line-height:1.55}
 .ecard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;border-top:1px solid var(--line);padding-top:12px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:17px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:17px}
 .kpi .kv{font-family:Georgia,serif;font-size:27px;font-weight:700;color:var(--navy);line-height:1.1}
 .kpi .kl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:800;margin-top:5px}
 .kpi .ks{font-size:12.5px;color:var(--mut);margin-top:3px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:16px;box-shadow:0 8px 22px rgba(22,40,63,.05)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;margin-top:16px;box-shadow:0 8px 22px rgba(22,40,63,.05)}
 .panel h2{font-size:19px}
 .panel h3{font-size:16px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -211,14 +239,14 @@ body[data-app="parent"] #siteScreen,body[data-app="teacher"] #siteScreen,body[da
 .rowline{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
 .rowline:last-child{border-bottom:0}
 .rowline .grow{flex:1;min-width:170px}.rowline b{font-size:14.5px}.rowline span{display:block;font-size:12.5px;color:var(--mut)}
-.hint-box{background:var(--soft);border-radius:8px;padding:13px 15px;font-size:13px;line-height:1.6;margin-top:12px}
+.hint-box{background:var(--soft);border-radius:6px;padding:13px 15px;font-size:13px;line-height:1.6;margin-top:12px}
 .hint-box code{background:rgba(0,0,0,.08);padding:1px 6px;border-radius:5px;font-size:12px}
 /* CRM pipeline */
 .pipeline{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px}
-.pipe-col{flex:0 0 272px;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:8px;padding:12px;align-self:flex-start}
+.pipe-col{flex:0 0 272px;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:6px;padding:12px;align-self:flex-start}
 .pipe-col h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between;align-items:center}
 .pipe-col h3 .cnt{background:var(--navy);color:#fff;border-radius:99px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;padding:0 6px}
-.app-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px;margin-top:10px;box-shadow:0 6px 16px rgba(22,40,63,.06)}
+.app-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:13px;margin-top:10px;box-shadow:0 6px 16px rgba(22,40,63,.06)}
 .app-card b{font-size:14.5px;display:block}
 .app-card span{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.5}
 .app-card .acts{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
@@ -246,7 +274,7 @@ body[data-app="parent"] #siteScreen,body[data-app="teacher"] #siteScreen,body[da
 .pass-card h3{font-size:20px}
 .pass-card .psub{font-size:13.5px;color:var(--mut);line-height:1.55;margin-top:6px;text-align:left}
 .gate-link{display:block;margin:12px auto 0;font-size:13.5px;font-weight:700;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
-#toast{pointer-events:none;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140px);z-index:160;background:var(--green);color:#fff;font-weight:800;font-size:14.5px;border-radius:10px;padding:14px 20px;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}
+#toast{pointer-events:none;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140px);z-index:160;background:var(--green);color:#fff;font-weight:800;font-size:14.5px;border-radius:8px;padding:14px 20px;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}
 #toast.show{transform:translate(-50%,0)}
 #toast.warn{background:var(--amber)}
 .notif{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
@@ -300,7 +328,7 @@ body[data-app="parent"] #siteScreen,body[data-app="teacher"] #siteScreen,body[da
         <div class="logo-t"><b>Сила Притяжения</b><span>центр обучения · СПб</span></div>
       </a>
       <nav class="site-nav">
-        <a href="#programs">Программы</a><a href="#teachers">Педагоги</a><a href="#schedule">Расписание</a><a href="#prices">Стоимость</a><a href="#news">Новости</a><a href="#contacts">Контакты</a>
+        <a href="#programs">Программы</a><a href="#ageGroups">Возраст</a><a href="#teachers">Педагоги</a><a href="#schedule">Расписание</a><a href="#prices">Стоимость</a><a href="#news">Новости</a><a href="#contacts">Контакты</a>
       </nav>
       <div class="head-spacer"></div>
       <button class="mini-btn" data-entry="parent">Кабинет родителя</button>
@@ -315,14 +343,15 @@ body[data-app="parent"] #siteScreen,body[data-app="teacher"] #siteScreen,body[da
         <h1>Дополнительное образование, которому доверяют родители</h1>
         <p>Центр обучения «Сила Притяжения» — занятия для дошкольников и школьников рядом с домом. Запись и все вопросы ведёт лично директор Ирина: перезвонит, расскажет направления и поможет выбрать группу под возраст ребёнка.</p>
         <div class="hero-ctas">
-          <a class="btn btn-gold" href="#booking">Записаться на пробное</a>
+          <a class="btn btn-gold" href="#booking">Записаться на пробное занятие</a>
           <a class="btn btn-ghost-w" href="#programs">Смотреть программы</a>
         </div>
+        <div class="hero-facts"><span>ЖК Новая Скандинавия</span><span>Дошкольники · 3–7 лет</span><span>Школьники · 1–11 класс</span></div>
       </div>
       <div class="hero-side">
-        <img class="main-photo" id="heroPhoto" src="/photos/avatar.jpg" alt="Логотип центра «Сила Притяжения»">
+        <img class="main-photo" id="heroPhoto" src="/photos/hero-class.jpg" alt="Занятие в центре «Сила Притяжения»">
         <div class="dir-mini">
-          <b>Ирина</b><span>Директор центра</span>
+          <b>Ирина</b><span>Директор центра · лично ведёт запись и отвечает родителям</span>
           <div class="links" id="heroContacts"></div>
         </div>
       </div>
@@ -339,6 +368,15 @@ body[data-app="parent"] #siteScreen,body[data-app="teacher"] #siteScreen,body[da
       <div class="sec-head"><div><h2 class="sec-t">Направления обучения</h2><div class="rule"></div>
       <p class="sec-s">Каталог программ центра. Расписание, педагога и стоимость уточняйте в карточке или у директора — Ирина подскажет группу под возраст ребёнка.</p></div></div>
       <div class="grid-cards" id="pubPrograms"></div>
+    </section>
+
+    <section class="sec" id="ageGroups">
+      <h2 class="sec-t">Возраст — маршрут, а не ограничение</h2><div class="rule"></div>
+      <p class="sec-s">Для каждого возраста — свои задачи и формат занятий. Выберите возраст ребёнка, и форма записи подхватит его автоматически.</p>
+      <div class="age-grid">
+        <article class="age-card"><img src="/photos/classroom.jpg" alt="Занятие дошкольников"><div class="bd"><span class="chip">3–7 лет</span><h3>Дошкольникам</h3><p>Развитие речи, внимания и учебной самостоятельности рядом с домом — мягкая подготовка к школе без перегрузки.</p><button class="btn btn-navy" type="button" data-age-book="3–7 лет">Выбрать направление</button></div></article>
+        <article class="age-card"><img src="/photos/robotics-kids.jpg" alt="Занятие школьников"><div class="bd"><span class="chip">1–11 класс</span><h3>Школьникам</h3><p>Программы по интересам и предметам: практика, проекты и уверенность в учёбе — с педагогом, который знает каждого ученика.</p><button class="btn btn-navy" type="button" data-age-book="1–11 класс">Выбрать направление</button></div></article>
+      </div>
     </section>
 
     <section class="sec" id="teachers">
@@ -373,7 +411,7 @@ body[data-app="parent"] #siteScreen,body[data-app="teacher"] #siteScreen,body[da
           <div class="contacts" id="aboutContacts"></div>
         </div>
         <div class="card">
-          <img src="/photos/avatar.jpg" alt="Центр обучения «Сила Притяжения»" style="width:100%;border-radius:8px;border:1px solid var(--line);display:block">
+          <img src="/photos/robotics-kids.jpg" alt="Занятие в центре «Сила Притяжения»" style="width:100%;border-radius:6px;border:1px solid var(--line);display:block">
           <p class="sub" style="margin-top:12px">Новости занятий и анонсы групп — в нашем Telegram-канале <a href="https://t.me/detcentr_spb" target="_blank" rel="noopener" style="color:var(--gold);font-weight:800;text-decoration:none">@detcentr_spb</a></p>
         </div>
       </div>
@@ -511,8 +549,8 @@ function loadDB(){
   }catch(e){}
   /* Fresh start: only public facts from Telegram header — age tracks, no invented courses/prices/teachers. */
   db.programs=[
-    {id:uid(),name:"Дошкольникам",age:"3–7 лет",desc:"Дополнительное образование для дошкольников в ЖК Новая Скандинавия. Конкретные программы, расписание и стоимость добавляются администрацией.",goal:"",teacherId:"",duration:"",lessonsCount:"",price:"",photo:"",capacity:0,status:"setup"},
-    {id:uid(),name:"Школьникам",age:"1–11 класс",desc:"Дополнительное образование для школьников. Конкретные программы, расписание и стоимость добавляются администрацией.",goal:"",teacherId:"",duration:"",lessonsCount:"",price:"",photo:"",capacity:0,status:"setup"}
+    {id:uid(),name:"Дошкольникам",age:"3–7 лет",desc:"Дополнительное образование для дошкольников в ЖК Новая Скандинавия. Конкретные программы, расписание и стоимость добавляются администрацией.",goal:"",teacherId:"",duration:"",lessonsCount:"",price:"",photo:"/photos/classroom.jpg",capacity:0,status:"setup"},
+    {id:uid(),name:"Школьникам",age:"1–11 класс",desc:"Дополнительное образование для школьников. Конкретные программы, расписание и стоимость добавляются администрацией.",goal:"",teacherId:"",duration:"",lessonsCount:"",price:"",photo:"/photos/robotics-kids.jpg",capacity:0,status:"setup"}
   ];
   return db;
 }
@@ -592,7 +630,7 @@ function renderPublic(){
   bkP.innerHTML='<option value="">Пока не знаю / поможет выбрать Ирина</option>'+DB.programs.filter(function(p){return p.status!=="closed";}).map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+(p.age?' · '+esc(p.age):"")+'</option>';}).join("");
   if(curP)bkP.value=curP;
   fillBookingGroups(bkP.value,bkG.value);
-  var hp=$("heroPhoto");if(hp)hp.src=DB.settings.heroPhoto||"/photos/avatar.jpg";
+  var hp=$("heroPhoto");if(hp)hp.src=DB.settings.heroPhoto||"/photos/hero-class.jpg";
   /* contacts */
   $("heroContacts").innerHTML=contactLinksHTML(false);$("aboutContacts").innerHTML=contactLinksHTML(true);$("contactsBox").innerHTML=contactLinksHTML(true);
   $("siteFooter").innerHTML="Центр обучения «Сила Притяжения» · ЖК Новая Скандинавия, Санкт-Петербург<br>Директор — Ирина"+(phoneFmt()?" · "+esc(phoneFmt()):"")+"<br><span style='opacity:.7'>Сайт, личные кабинеты и администрирование — единая платформа центра</span>";
@@ -773,7 +811,7 @@ function bindCrudSearch(key){
 /* ================= navigation / roles ================= */
 var NAV={
   director:[["dashboard","Обзор","chart"],["applications","Заявки CRM","inbox"],["students","Ученики и родители","users"],["programs","Программы","book"],["groups","Группы","layers"],["schedule","Расписание","calendar"],["teachers","Педагоги","user"],["rooms","Кабинеты","grid"],["finance","Финансы","wallet"],["messages","Сообщения","chat"],["settings","Связь и пуш","gear"]],
-  parent:[["home","Главная","home"],["schedule","Расписание","calendar"],["attendance","Посещаемость","check"],["finance","Финансы","wallet"],["messages","Сообщения","chat"]],
+  parent:[["home","Главная","home"],["programs","Программы и запись","book"],["schedule","Расписание","calendar"],["attendance","Посещаемость","check"],["finance","Финансы","wallet"],["messages","Сообщения","chat"]],
   teacher:[["today","Сегодня","home"],["schedule","Расписание","calendar"],["groups","Мои группы","layers"],["messages","Сообщения","chat"]]
 };
 function newApplicationsCount(){return DB.applications.filter(function(a){return a.stage==="new";}).length;}
@@ -825,6 +863,7 @@ function renderSection(){
     else html=directorDashboard();
   }else if(role==="parent"){
     if(sec==="home")html=parentHome();
+    else if(sec==="programs")html=parentPrograms();
     else if(sec==="schedule")html=parentSchedule();
     else if(sec==="attendance")html=parentAttendance();
     else if(sec==="finance")html=parentFinance();
@@ -869,6 +908,11 @@ function directorDashboard(){
   var freePlaces=0;DB.groups.forEach(function(g){if(Number(g.capacity)>0)freePlaces+=Math.max(0,Number(g.capacity)-groupCount(g.id));});
   var attAll=DB.attendance;var attDone=attAll.filter(function(a){return ["present","absent","excused","late"].indexOf(a.status)>=0;}).length;var attRate=attDone?Math.round(attAll.filter(function(a){return a.status==="present"||a.status==="late";}).length/attDone*100):0;
   var churn=DB.children.filter(function(c){return c.archived;}).length;
+  var sinceDateStr=days?new Date(Date.now()-days*86400000).toISOString().slice(0,10):"";
+  var cancelledPeriod=DB.lessons.filter(function(l){return l.status==="cancelled"&&(!sinceDateStr||l.date>=sinceDateStr);}).length;
+  var revByMonth=[];for(var mi=5;mi>=0;mi--){var md=new Date();md.setDate(1);md.setMonth(md.getMonth()-mi);var mk=md.getFullYear()+"-"+("0"+(md.getMonth()+1)).slice(-2);var mv=DB.invoices.filter(function(i){return i.status==="paid"&&String(i.paidAt||(i.paidTs?new Date(i.paidTs).toISOString().slice(0,10):"")).slice(0,7)===mk;}).reduce(function(a2,i){return a2+Number(i.amount||0);},0);revByMonth.push({k:mk,v:mv});}
+  var revMax=Math.max.apply(null,revByMonth.map(function(x){return x.v;}).concat([1]));
+  var occRows=DB.groups.map(function(g){var cap=Number(g.capacity||0);var cnt=groupCount(g.id);return {g:g,cnt:cnt,cap:cap,pct:cap?Math.min(100,Math.round(cnt/cap*100)):0};}).sort(function(a,b){return b.pct-a.pct;});
   var progPop=DB.programs.map(function(p){var gids=DB.groups.filter(function(g){return String(g.programId)===String(p.id);}).map(function(g){return String(g.id);});var cnt=DB.enrollments.filter(function(e){return gids.indexOf(String(e.groupId))>=0;}).length;return {p:p,cnt:cnt};}).sort(function(a,b){return b.cnt-a.cnt;});
   var teacherLoad=DB.teachers.map(function(t){var cnt=DB.lessons.filter(function(l){var g=lessonGroup(l);return String(l.teacherId||(g&&g.teacherId))===String(t.id)&&l.status!=="cancelled"&&l.date>=todayStr();}).length;return {t:t,cnt:cnt};}).sort(function(a,b){return b.cnt-a.cnt;});
   var unpaid=DB.invoices.filter(function(i){return i.status!=="paid";}).slice(0,6);
@@ -889,6 +933,8 @@ function directorDashboard(){
   '<div class="grid2"><div class="panel"><h3>Ближайшие занятия</h3>'+(upcoming.length?upcoming.map(function(l){return '<div class="rowline"><div class="grow"><b>'+esc(lessonTitle(l))+'</b><span>'+esc(fmtDate(l.date))+' · '+esc(l.start||"")+'</span></div>'+statusChip(l.status)+'<button class="mini-btn" data-action="open-attendance" data-id="'+l.id+'">Открыть</button></div>';}).join(""):emptyBox("Занятий пока нет. Создайте расписание во вкладке «Расписание»."))+'</div>'+
   '<div class="panel"><h3>Популярность программ и загрузка педагогов</h3><div class="note" style="margin-top:8px"><b>Программы по числу учеников:</b><br>'+(progPop.length?progPop.map(function(x){return esc(x.p.name)+": "+x.cnt;}).join("<br>"):"—")+'</div><div class="note" style="margin-top:12px"><b>Педагоги, занятий впереди:</b><br>'+(teacherLoad.length?teacherLoad.map(function(x){return esc(x.t.name)+": "+x.cnt;}).join("<br>"):"—")+'</div><div class="note" style="margin-top:12px"><b>Посещаемость:</b> '+attRate+'% ('+attDone+' отметок). <b>Отток:</b> '+churn+'.</div></div></div>'+
   '<div class="panel"><h3>Долги по счетам</h3>'+(unpaid.length?unpaid.map(function(i){var ch=byId("children",i.childId);return '<div class="rowline"><div class="grow"><b>'+esc(i.title)+'</b><span>'+esc(ch?ch.name:"—")+' · '+money(i.amount)+'</span></div>'+statusChip(i.status)+'<button class="mini-btn gold" data-action="pay-invoice" data-id="'+i.id+'">Фиксировать оплату</button></div>';}).join(""):emptyBox("Неоплаченных счетов нет."))+'</div>'+
+  '<div class="grid2"><div class="panel"><h3>Выручка по месяцам</h3><div class="bars-wrap"><div class="bars">'+revByMonth.map(function(x){return '<div class="bar-col"><div class="bar'+(x.v===revMax&&x.v>0?" gold":"")+'" title="'+esc(money(x.v))+'" style="height:'+(x.v?Math.max(5,Math.round(x.v/revMax*100)):2)+'%"></div></div>';}).join("")+'</div><div class="bars-labels">'+revByMonth.map(function(x){return '<span>'+esc(new Date(x.k+"-02").toLocaleDateString("ru-RU",{month:"short"}))+'</span>';}).join("")+'</div></div><p class="note" style="margin-top:10px">Оплаченные счета по дате фиксации оплаты. Отмен занятий за период: <b>'+cancelledPeriod+'</b>.</p></div>'+
+  '<div class="panel"><h3>Заполняемость групп</h3>'+(occRows.length?occRows.map(function(r){return '<div class="occ-row"><span><b>'+esc(r.g.name)+'</b></span><div class="occ-track"><div class="occ-fill" style="width:'+r.pct+'%"></div></div><span>'+r.cnt+(r.cap?' / '+r.cap:"")+' · '+r.pct+'%</span></div>';}).join(""):emptyBox("Групп с указанной вместимостью пока нет."))+'</div></div>'+
   '<div class="panel"><h3>Уведомления системы</h3>'+(latestNotifications("director","director",8)||emptyBox("Нет уведомлений"))+'</div>';
 }
 function kpi(v,l,s){return '<div class="kpi"><div class="kv">'+esc(v)+'</div><div class="kl">'+esc(l)+'</div><div class="ks">'+esc(s||"")+'</div></div>';}
@@ -920,9 +966,9 @@ function openApplication(id){
     save();closeModal();toast("Пробное назначено ✓");renderPublic();renderSection();};
   $("appEnroll").onclick=function(){syncFromForm();if(!a.groupId){toast("Выберите группу для зачисления",true);return;}
     var g=byId("groups",a.groupId);if(g&&Number(g.capacity)>0&&groupCount(g.id)>=Number(g.capacity)){toast("В группе нет свободных мест",true);return;}
-    var parent=DB.parents.filter(function(p){return String(p.phone||"").replace(/\D/g,"")===String(a.phone||"").replace(/\D/g,"")&&a.phone;})[0];
+    var parent=(a.parentId?byId("parents",a.parentId):null)||DB.parents.filter(function(p){return String(p.phone||"").replace(/\D/g,"")===String(a.phone||"").replace(/\D/g,"")&&a.phone;})[0];
     if(!parent){parent={id:uid(),name:a.parentName||"Родитель",phone:a.phone||"",email:""};DB.parents.unshift(parent);}
-    var child=DB.children.filter(function(c){return String(c.parentId)===String(parent.id)&&c.name===(a.childName||"Ребёнок");})[0];
+    var child=(a.childId?byId("children",a.childId):null)||DB.children.filter(function(c){return String(c.parentId)===String(parent.id)&&c.name===(a.childName||"Ребёнок");})[0];
     if(!child){child={id:uid(),name:a.childName||"Ребёнок",birth:"",ageText:a.ageText||"",parentId:parent.id,photo:"",notes:"",archived:false};DB.children.unshift(child);}
     if(!DB.enrollments.some(function(e){return String(e.childId)===String(child.id)&&String(e.groupId)===String(a.groupId);})){DB.enrollments.unshift({id:uid(),childId:child.id,groupId:a.groupId,ts:Date.now()});}
     a.stage="enrolled";a.childId=child.id;a.parentId=parent.id;appHistory(a,"Ребёнок зачислен в группу "+(g?g.name:"")+" (создан профиль родителя и ребёнка)");notify("parent",parent.id,"Ребёнок зачислен",child.name+" добавлен(а) в группу "+(g?g.name:"")+".",child.id);
@@ -995,7 +1041,7 @@ function openPayModal(id){
 function directorSettings(){
   var s=DB.settings;
   return '<div class="toolbar"><div><h2 style="font-size:22px">Связь, пуш и настройки</h2><span class="note">Контакты на сайте, Telegram-бот, вебхук, Web Push на главный экран и пароль директора.</span></div></div>'+
-  '<div class="panel"><h3>Публичные контакты</h3><div class="frow"><div><label class="fl">Телефон / WhatsApp</label><input class="inp" id="stPhone" value="'+esc(s.phone||"")+'"></div><div><label class="fl">Telegram директора</label><input class="inp" id="stTg" value="'+esc(s.tgDirector||"")+'"></div><div><label class="fl">Telegram-канал центра</label><input class="inp" id="stChannel" value="'+esc(s.channelUrl||"")+'"></div><div><label class="fl">Имя директора</label><input class="inp" id="stDirectorName" value="'+esc(s.directorName||"")+'"></div><div style="grid-column:1/-1"><label class="fl">Главное фото сайта <span>(ссылка; пусто — логотип центра)</span></label><input class="inp" id="stHeroPhoto" value="'+esc(s.heroPhoto||"")+'" placeholder="https://..."></div></div></div>'+
+  '<div class="panel"><h3>Публичные контакты</h3><div class="frow"><div><label class="fl">Телефон / WhatsApp</label><input class="inp" id="stPhone" value="'+esc(s.phone||"")+'"></div><div><label class="fl">Telegram директора</label><input class="inp" id="stTg" value="'+esc(s.tgDirector||"")+'"></div><div><label class="fl">Telegram-канал центра</label><input class="inp" id="stChannel" value="'+esc(s.channelUrl||"")+'"></div><div><label class="fl">Имя директора</label><input class="inp" id="stDirectorName" value="'+esc(s.directorName||"")+'"></div><div style="grid-column:1/-1"><label class="fl">Главное фото сайта <span>(ссылка; пусто — фото занятия из набора центра)</span></label><input class="inp" id="stHeroPhoto" value="'+esc(s.heroPhoto||"")+'" placeholder="https://..."></div></div></div>'+
   '<div class="panel"><h3>Заявки: Telegram и вебхук</h3><div class="hint-box" style="margin-top:8px"><b>Telegram:</b> @BotFather → /newbot → токен; напишите боту сообщение; Chat ID — у @userinfobot.</div><div class="frow"><div><label class="fl">Токен Telegram-бота</label><input class="inp" id="stTgToken" placeholder="123456789:AAE..." autocomplete="off"></div><div><label class="fl">Chat ID</label><input class="inp" id="stTgChat" placeholder="например: 123456789" autocomplete="off"></div><div style="grid-column:1/-1"><label class="fl">Вебхук <span>(необязательно)</span></label><input class="inp" id="stWebhook" placeholder="https://ваш-домен.ru/api/lead" autocomplete="off"></div></div><button class="mini-btn" id="stTgTest" style="margin-top:12px" type="button">Отправить тест в Telegram</button></div>'+
   '<div class="panel"><h3>Web Push — пуш на главный экран (без приложений)</h3><label class="fl">Публичный VAPID ключ</label><input class="inp" id="stVapid" autocomplete="off"><p class="note lft" id="wpStatusText" style="margin-top:8px"></p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="mini-btn gold" id="wpToggleBtn" type="button">Включить пуш на этом телефоне</button><button class="mini-btn" id="wpTestBtn" type="button">Тест пуша</button></div><div class="hint-box">На телефоне директора: сайт с главного экрана → Кабинет администрации → «Включить пуш» → Разрешить. Серверу Vercel нужны VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY и DATABASE_URL проекта.</div></div>'+
   '<div class="panel"><h3>Пароль директора</h3><div class="frow"><div><label class="fl">Новый пароль</label><input class="inp" id="stNewPass" type="password" autocomplete="new-password" placeholder="От 4 символов"></div><div><label class="fl">Повторите</label><input class="inp" id="stNewPass2" type="password" autocomplete="new-password"></div></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="mini-btn" id="stChangePass" type="button">Сменить пароль</button><button class="mini-btn danger" id="stLock" type="button">Запереть кабинет</button></div>'+
@@ -1099,10 +1145,12 @@ function childSwitcherHTML(){
 function parentHome(){
   var p=byId("parents",UI.parentId);var ch=currentChild();
   if(!p)return emptyBox("Профиль родителя не найден. Выберите другой профиль.");
-  if(!ch)return '<div class="panel"><h2>'+esc(p.name)+'</h2><p class="note" style="margin-top:8px">Детей пока не привязано. Администратор добавит ребёнка и зачислит его в группу — после этого здесь появятся расписание, посещаемость и счета.</p><div style="margin-top:12px">'+latestNotifications("parent",p.id,8)+'</div></div>';
+  if(!ch)return '<div class="panel"><h2>'+esc(p.name)+'</h2><p class="note" style="margin-top:8px">Добавьте ребёнка сами или выберите программу — после подтверждения записи здесь появятся расписание, посещаемость и счета.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="mini-btn gold" data-action="parent-add-child">+ Добавить ребёнка</button><button class="mini-btn" data-action="nav" data-section="programs">Выбрать программу</button></div><div style="margin-top:12px">'+latestNotifications("parent",p.id,8)+'</div></div>';
   UI.childId=ch.id;var up=upcomingForChild(ch.id);var att=attSummary(ch.id);var bal=childBalance(ch.id);var groups=childGroups(ch.id);
+  var pend=DB.applications.filter(function(a){return String(a.parentId||"")===String(p.id)&&(!a.childId||String(a.childId)===String(ch.id))&&["new","contacted","trial","waiting"].indexOf(a.stage)>=0;});
+  var pendHTML=pend.length?'<div class="panel"><h3>Ожидают подтверждения</h3>'+pend.map(function(a){return '<div class="rowline"><div class="grow"><b>'+esc(a.programName||"Заявка")+(a.groupId?" · "+collName("groups",a.groupId):"")+'</b><span>Ребёнок: '+esc(a.childName||ch.name)+' · подана '+new Date(a.ts).toLocaleDateString("ru-RU")+'</span></div>'+statusChip(a.stage)+'</div>';}).join("")+'</div>':"";
   return '<div class="toolbar"><div><h2 style="font-size:22px">Здравствуйте, '+esc(p.name.split(" ")[0])+'</h2><span class="note">Учебный день вашего ребёнка — в одном месте.</span></div></div>'+
-  childSwitcherHTML()+
+  childSwitcherHTML()+'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="mini-btn gold" data-action="parent-add-child">+ Добавить ребёнка</button><button class="mini-btn" data-action="nav" data-section="programs">Записаться на программу</button></div>'+pendHTML+
   '<div class="kpis" style="margin-top:14px">'+kpi(ch.name.split(" ")[0],"Ребёнок",ageOf(ch))+
   kpi(up.length,"Ближайших занятий","по группам: "+groups.map(function(g){return g.name;}).join(", ")||"—")+
   kpi(att.present+att.late,"Посещено","пропусков: "+att.absent+" · по уважительной: "+att.excused)+
@@ -1111,6 +1159,46 @@ function parentHome(){
   '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="mini-btn gold" data-action="parent-absence">Сообщить об отсутствии</button><button class="mini-btn" data-action="nav" data-section="schedule">Всё расписание</button></div></div>'+
   '<div><div class="panel"><h3>Важные сообщения центра</h3>'+(latestNotifications("parent",p.id,8)||emptyBox("Новых сообщений нет."))+'</div>'+
   '<div class="panel"><h3>Профиль ребёнка</h3><div class="note" style="margin-top:8px;line-height:1.7"><b>ФИО:</b> '+esc(ch.name)+'<br><b>Дата рождения:</b> '+esc(ch.birth?fmtDateShort(ch.birth):(ch.ageText||"—"))+'<br><b>Группы:</b> '+esc(groups.map(function(g){return g.name;}).join(", ")||"—")+'<br><b>Педагоги:</b> '+esc(groups.map(function(g){return g.teacherId?collName("teachers",g.teacherId):"";}).filter(Boolean).join(", ")||"—")+(ch.notes?'<br><b>Заметка центра:</b> '+esc(ch.notes):"")+'</div></div></div></div>';
+}
+function parentPrograms(){
+  var p=byId("parents",UI.parentId);if(!p)return emptyBox("Профиль родителя не найден. Выберите другой профиль.");
+  var ch=currentChild();
+  var progs=DB.programs.filter(function(pr){return pr.status!=="closed";});
+  var cards=progs.map(function(pr){
+    var gs=DB.groups.filter(function(g){return String(g.programId)===String(pr.id)&&g.status!=="closed";});
+    var media=pr.photo?'<img src="'+esc(pr.photo)+'" alt="">':esc(initials(pr.name));
+    var ghtml=gs.length?gs.map(function(g){var cnt=groupCount(g.id);var free=Number(g.capacity)>0?Math.max(0,Number(g.capacity)-cnt):null;return '<div class="rowline"><div class="grow"><b>'+esc(g.name)+'</b><span>'+esc(g.teacherId?collName("teachers",g.teacherId):"педагог уточняется")+' · '+(free===null?"места уточняйте":(free>0?"свободно мест: "+free:"мест нет"))+'</span></div>'+(free===0?'<span class="chip red">Мест нет</span>':'<button class="mini-btn gold" data-action="parent-enroll" data-program="'+pr.id+'" data-group="'+g.id+'">Записаться</button>')+'</div>';}).join(""):'<div class="rowline"><div class="grow"><b>Группы уточняются</b><span>Оставьте заявку — администратор подберёт группу под возраст ребёнка.</span></div><button class="mini-btn gold" data-action="parent-enroll" data-program="'+pr.id+'" data-group="">Оставить заявку</button></div>';
+    return '<article class="pcard"><div class="ph">'+media+'</div><div class="bd"><h3>'+esc(pr.name)+'</h3>'+(pr.age?'<div><span class="chip">'+esc(pr.age)+'</span></div>':"")+(pr.desc?'<p>'+esc(pr.desc)+'</p>':"")+'<div>'+ghtml+'</div></div></article>';
+  }).join("");
+  return '<div class="toolbar"><div><h2 style="font-size:22px">Программы и запись</h2><span class="note">Выберите программу и группу — заявка уйдёт администратору, после подтверждения ребёнок появится в расписании.</span></div><div class="sp"></div><button class="mini-btn gold" data-action="parent-add-child">+ Добавить ребёнка</button></div>'+childSwitcherHTML()+'<div class="grid-cards" style="margin-top:16px">'+(cards||'<div class="empty" style="grid-column:1/-1">Программ пока нет.</div>')+'</div>';
+}
+function openAddChild(){
+  if(!UI.parentId){toast("Сначала выберите профиль родителя",true);return;}
+  openModal('<form id="addChildForm">'+modalHead("Добавить ребёнка","Карточка ребёнка появится в вашем кабинете и в панели администратора.")+
+  '<div class="frow"><div><label class="fl">Имя ребёнка *</label><input class="inp" id="acName" name="name" required placeholder="ФИО ребёнка"></div><div><label class="fl">Дата рождения</label><input class="inp" name="birth" type="date"></div><div><label class="fl">Возраст текстом</label><input class="inp" id="acAge" name="ageText" placeholder="например: 5 лет"></div><div><label class="fl">Заметка для центра</label><input class="inp" name="notes" placeholder="необязательно"></div></div>'+
+  '<div class="m-acts"><button type="button" class="mini-btn" data-close-modal>Отмена</button><button type="submit" class="mini-btn gold">Добавить ребёнка</button></div></form>');
+  $("addChildForm").addEventListener("submit",function(e){e.preventDefault();var v=gatherForm(e.target);if(!v.name){toast("Укажите имя ребёнка",true);return;}var ch={id:uid(),name:v.name,birth:v.birth||"",ageText:v.ageText||"",parentId:UI.parentId,photo:"",notes:v.notes||"",archived:false};DB.children.unshift(ch);UI.childId=ch.id;save();closeModal();toast("Ребёнок добавлен ✓");renderSection();});
+}
+function openParentEnroll(programId,groupId){
+  var p=byId("parents",UI.parentId);if(!p){toast("Сначала выберите профиль родителя",true);return;}
+  var pr=byId("programs",programId);var g=groupId?byId("groups",groupId):null;var cur=currentChild();
+  var kids=DB.children.filter(function(c){return String(c.parentId)===String(p.id)&&!c.archived;});
+  openModal('<form id="parentEnrollForm" data-program="'+(programId||"")+'" data-group="'+(groupId||"")+'">'+modalHead("Запись на программу",(pr?pr.name:"")+(g?" · группа "+g.name:""))+
+  '<p class="msub">Заявка уйдёт администратору. После подтверждения ребёнок появится в группе и в вашем расписании.</p>'+
+  '<label class="fl">Ребёнок</label><select class="inp" id="peChildId" name="childId">'+kids.map(function(k){return '<option value="'+k.id+'"'+(cur&&String(cur.id)===String(k.id)?" selected":"")+'>'+esc(k.name)+'</option>';}).join("")+'<option value="__new">Новый ребёнок</option></select>'+
+  '<div class="frow"><div><label class="fl">Имя нового ребёнка</label><input class="inp" id="peChildName" name="childName" placeholder="если выбран новый"></div><div><label class="fl">Возраст</label><input class="inp" id="peAge" name="ageText" placeholder="например: 5 лет"></div></div>'+
+  '<label class="fl">Комментарий</label><textarea class="inp" id="peComment" name="comment" placeholder="Удобное время, пожелания"></textarea>'+
+  '<div class="m-acts"><button type="button" class="mini-btn" data-close-modal>Отмена</button><button type="submit" class="mini-btn gold">Отправить заявку</button></div></form>');
+  $("parentEnrollForm").addEventListener("submit",function(e){e.preventDefault();var v=gatherForm(e.target);var child=null;
+    if(v.childId==="__new"){if(!v.childName){toast("Укажите имя нового ребёнка",true);return;}child={id:uid(),name:v.childName,birth:"",ageText:v.ageText||"",parentId:p.id,photo:"",notes:"",archived:false};DB.children.unshift(child);}
+    else child=byId("children",v.childId);
+    if(!child){toast("Выберите ребёнка",true);return;}
+    UI.childId=child.id;
+    var app={id:uid(),ts:Date.now(),stage:"new",parentId:p.id,childId:child.id,parentName:p.name,childName:child.name,ageText:child.ageText||v.ageText||"",phone:p.phone||"",programName:pr?pr.name:"",groupId:groupId||"",when:"",comment:v.comment||"",responsible:"",delivered:[],history:[{ts:Date.now(),text:"Заявка из кабинета родителя"}]};
+    DB.applications.unshift(app);notify("director","director","Новая заявка из кабинета родителя",child.name+" · "+(pr?pr.name:"")+(g?" · группа "+g.name:""));save();
+    closeModal();toast("Заявка отправлена администратору ✓");
+    if(typeof deliverApplication==="function")deliverApplication(app);
+    renderSection();});
 }
 function parentSchedule(){
   var ch=currentChild();if(!ch)return emptyBox("Сначала выберите ребёнка.");
@@ -1236,6 +1324,7 @@ document.addEventListener("click",function(e){
   var entry=e.target.closest("[data-entry]");if(entry){var kind=entry.getAttribute("data-entry");if(kind==="public")openPublic();else if(kind==="parent")openProfileSelect("parent");else if(kind==="teacher")openProfileSelect("teacher");else if(kind==="director"){if(directorUnlocked())openWorkspace("director");else openGate();}return;}
   var closeM=e.target.closest("[data-close-modal]");if(closeM){closeModal();return;}
   var book=e.target.closest("[data-book-program]");if(book){$("bkProgram").value=book.getAttribute("data-book-program");fillBookingGroups(book.getAttribute("data-book-program"),"");$("booking").scrollIntoView({behavior:"smooth"});return;}
+  var ageBook=e.target.closest("[data-age-book]");if(ageBook){var ag=ageBook.getAttribute("data-age-book");var ageInp=$("bkAge");if(ageInp)ageInp.value=ag;var progName=ag.indexOf("3")===0?"Дошкольникам":"Школьникам";var sel=$("bkProgram");if(sel){for(var ai=0;ai<sel.options.length;ai++){if(sel.options[ai].text.indexOf(progName)>=0){sel.value=sel.options[ai].value;break;}}fillBookingGroups(sel.value,"");}$("booking").scrollIntoView({behavior:"smooth"});return;}
   var el=e.target.closest("[data-action]");if(!el)return;
   var act=el.getAttribute("data-action"),id=el.getAttribute("data-id"),coll=el.getAttribute("data-coll");
   if(act==="go-public")openPublic();
@@ -1257,6 +1346,8 @@ document.addEventListener("click",function(e){
   else if(act==="pay-invoice")openPayModal(id);
   else if(act==="parent-paid-notice"){var inv=byId("invoices",id);if(inv){notify("director","director","Родитель сообщил об оплате",inv.title+" · "+money(inv.amount)+" · ожидает фиксации администратором",inv.childId);save();toast("Сообщение отправлено администратору. Оплату зафиксирует центр после поступления средств.");renderSection();}}
   else if(act==="parent-absence")openAbsenceModal();
+  else if(act==="parent-add-child")openAddChild();
+  else if(act==="parent-enroll")openParentEnroll(el.getAttribute("data-program"),el.getAttribute("data-group"));
   else if(act==="read-notif"){var n=byId("notifications",id);if(n){n.read=n.read||{};n.read[userKey(UI.app,UI.app==="parent"?UI.parentId:UI.app==="teacher"?UI.teacherId:"director")]=1;save();renderWorkspace();}}
   else if(act==="export-apps"){downloadCSV("applications.csv",[["Дата","Родитель","Ребёнок","Телефон","Программа","Этап","Ответственный"]].concat(DB.applications.map(function(a){return [new Date(a.ts).toLocaleString("ru-RU"),a.parentName||"",a.childName||"",a.phone||"",a.programName||"",STAGES[a.stage]||a.stage,a.responsible||""];})));toast("Файл заявок скачан");}
   else if(act==="export-invoices"){downloadCSV("invoices.csv",[["Название","Ребёнок","Сумма","Статус","Срок","Оплачено","Способ"]].concat(DB.invoices.map(function(i){var ch=byId("children",i.childId);return [i.title,ch?ch.name:"",i.amount,i.status,i.due||"",i.paidAt||"",i.method||""];})));toast("Файл счетов скачан");}
