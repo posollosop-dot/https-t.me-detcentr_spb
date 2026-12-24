@@ -256,6 +256,25 @@ body[data-app="parent"] #siteScreen,body[data-app="teacher"] #siteScreen,body[da
 .modal-card{background:#fff;width:100%;max-width:640px;max-height:92dvh;overflow-y:auto;border-radius:16px 16px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease}
 @media(min-width:700px){.modal-bg{align-items:center;padding:22px}.modal-card{border-radius:14px}}
 @keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+.modal-bg{z-index:180}
+body.wm-open{overflow:hidden}
+.wm-layer{display:none}
+.wm-layer.wm-top{display:flex}
+.modal-bg.wm-panel{justify-content:flex-end}
+.wm-card-panel{max-width:580px}
+.wm-card-confirm{max-width:460px}
+.wm-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;z-index:2}
+.wm-close:hover{background:var(--soft)}
+.wm-card{position:relative;animation:wmIn .18s ease}
+.wm-card-panel{animation:wmSlide .22s ease}
+@keyframes wmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes wmSlide{from{opacity:.55;transform:translateX(26px)}to{opacity:1;transform:none}}
+@media(min-width:700px){.modal-bg.wm-panel{padding:0;align-items:stretch}.wm-card-panel{height:100dvh;max-height:none;border-radius:0}}
+@media(max-width:699px){.wm-card-panel{height:100dvh;max-height:100dvh;border-radius:0}}
+.clickable{cursor:pointer}
+.notif .ntxt{cursor:pointer}
+.notif .ntxt:hover b{color:var(--navy);text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.modal-card,.wm-card,.wm-card-panel{animation:none!important}*{transition:none!important;scroll-behavior:auto!important}}
 .modal-card h2{font-size:20px}
 .modal-card .msub{font-size:13px;color:var(--mut);margin-top:5px;line-height:1.55}
 .m-acts{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
@@ -374,8 +393,8 @@ body[data-app="parent"] #siteScreen,body[data-app="teacher"] #siteScreen,body[da
       <h2 class="sec-t">Возраст — маршрут, а не ограничение</h2><div class="rule"></div>
       <p class="sec-s">Для каждого возраста — свои задачи и формат занятий. Выберите возраст ребёнка, и форма записи подхватит его автоматически.</p>
       <div class="age-grid">
-        <article class="age-card"><img src="/photos/classroom.jpg" alt="Занятие дошкольников"><div class="bd"><span class="chip">3–7 лет</span><h3>Дошкольникам</h3><p>Развитие речи, внимания и учебной самостоятельности рядом с домом — мягкая подготовка к школе без перегрузки.</p><button class="btn btn-navy" type="button" data-age-book="3–7 лет">Выбрать направление</button></div></article>
-        <article class="age-card"><img src="/photos/robotics-kids.jpg" alt="Занятие школьников"><div class="bd"><span class="chip">1–11 класс</span><h3>Школьникам</h3><p>Программы по интересам и предметам: практика, проекты и уверенность в учёбе — с педагогом, который знает каждого ученика.</p><button class="btn btn-navy" type="button" data-age-book="1–11 класс">Выбрать направление</button></div></article>
+        <article class="age-card clickable" data-age-book="3–7 лет"><img src="/photos/classroom.jpg" alt="Занятие дошкольников"><div class="bd"><span class="chip">3–7 лет</span><h3>Дошкольникам</h3><p>Развитие речи, внимания и учебной самостоятельности рядом с домом — мягкая подготовка к школе без перегрузки.</p><button class="btn btn-navy" type="button" data-age-book="3–7 лет">Выбрать направление</button></div></article>
+        <article class="age-card clickable" data-age-book="1–11 класс"><img src="/photos/robotics-kids.jpg" alt="Занятие школьников"><div class="bd"><span class="chip">1–11 класс</span><h3>Школьникам</h3><p>Программы по интересам и предметам: практика, проекты и уверенность в учёбе — с педагогом, который знает каждого ученика.</p><button class="btn btn-navy" type="button" data-age-book="1–11 класс">Выбрать направление</button></div></article>
       </div>
     </section>
 
@@ -558,16 +577,16 @@ function save(){try{localStorage.setItem(DBKEY,JSON.stringify(DB));}catch(e){}}
 function byId(coll,id){return (DB[coll]||[]).filter(function(x){return String(x.id)===String(id);})[0]||null;}
 function collName(coll,id,fallback){var o=byId(coll,id);return o?(o.name||o.title||fallback||"—"):(fallback||"—");}
 function userKey(role,id){return role+":"+(id||"director");}
-function notify(toRole,toId,title,text,childId){
-  DB.notifications.unshift({id:uid(),ts:Date.now(),toRole:toRole,toId:toId||"",title:title,text:text,childId:childId||"",read:{}});
+function notify(toRole,toId,title,text,childId,link){
+  DB.notifications.unshift({id:uid(),ts:Date.now(),toRole:toRole,toId:toId||"",title:title,text:text,childId:childId||"",link:link||null,read:{}});
   if(DB.notifications.length>300)DB.notifications.length=300;
 }
 function sendMessage(fromRole,fromId,toRole,toId,text,childId){
   DB.messages.unshift({id:uid(),ts:Date.now(),fromRole:fromRole,fromId:fromId||"",toRole:toRole,toId:toId||"",text:text,childId:childId||""});
-  notify(toRole,toId,"Новое сообщение",String(text).slice(0,120),childId);
+  notify(toRole,toId,"Новое сообщение",String(text).slice(0,120),childId,childId?{type:"child",id:childId}:{type:"messages"});
 }
-function notifyParentsOfGroup(groupId,title,text,childId){
-  groupChildren(groupId).forEach(function(ch){var p=byId("children",ch.id);if(p&&p.parentId)notify("parent",p.parentId,title,text,p.id);});
+function notifyParentsOfGroup(groupId,title,text,childId,link){
+  groupChildren(groupId).forEach(function(ch){var p=byId("children",ch.id);if(p&&p.parentId)notify("parent",p.parentId,title,text,p.id,link||null);});
 }
 function groupChildren(groupId){return DB.enrollments.filter(function(e){return String(e.groupId)===String(groupId);}).map(function(e){return byId("children",e.childId);}).filter(Boolean);}
 function childGroups(childId){return DB.enrollments.filter(function(e){return String(e.childId)===String(childId);}).map(function(e){return byId("groups",e.groupId);}).filter(Boolean);}
@@ -601,7 +620,7 @@ function renderPublic(){
     var places=placesLeftProgram(p);var teach=p.teacherId?collName("teachers",p.teacherId):"";var sched=programScheduleText(p);
     var chip=p.status==="setup"?'<span class="chip amber st-chip">Уточняется</span>':(places===0?'<span class="chip red st-chip">Мест нет</span>':(places!=null&&places<=3?'<span class="chip amber st-chip">Осталось мест: '+places+'</span>':'<span class="chip green st-chip">Идёт набор</span>'));
     var media=p.photo?'<img src="'+esc(p.photo)+'" alt="">':esc(initials(p.name));
-    return '<article class="pcard"><div class="ph">'+media+chip+'</div><div class="bd"><h3>'+esc(p.name)+'</h3>'+
+    return '<article class="pcard clickable" data-action="open-program" data-id="'+p.id+'"><div class="ph">'+media+chip+'</div><div class="bd"><h3>'+esc(p.name)+'</h3>'+
       (p.age?'<div><span class="chip">'+esc(p.age)+'</span></div>':"")+
       (p.desc?'<p>'+esc(p.desc)+'</p>':"")+(p.goal?'<p><b>Результат:</b> '+esc(p.goal)+'</p>':"")+
       '<div class="meta-list">'+
@@ -613,12 +632,12 @@ function renderPublic(){
   }).join("");
   /* teachers */
   var tc=$("pubTeachers");var teachers=DB.teachers.filter(function(t){return t.active!==false;});
-  tc.innerHTML=teachers.length?teachers.map(function(t){var av=t.photo?'<img src="'+esc(t.photo)+'" alt="">':esc(initials(t.name));return '<div class="tcard"><div class="avatar-c">'+av+'</div><div><h3>'+esc(t.name)+'</h3><div class="spec">'+esc(t.spec||"Педагог центра")+'</div>'+(t.bio?'<p>'+esc(t.bio)+'</p>':"")+'</div></div>';}).join(""):'<div class="empty" style="grid-column:1/-1">Профили педагогов добавит администрация. Вопросы по педагогам — у директора Ирины.</div>';
+  tc.innerHTML=teachers.length?teachers.map(function(t){var av=t.photo?'<img src="'+esc(t.photo)+'" alt="">':esc(initials(t.name));return '<div class="tcard clickable" data-action="open-teacher-detail" data-id="'+t.id+'"><div class="avatar-c">'+av+'</div><div><h3>'+esc(t.name)+'</h3><div class="spec">'+esc(t.spec||"Педагог центра")+'</div>'+(t.bio?'<p>'+esc(t.bio)+'</p>':"")+'</div></div>';}).join(""):'<div class="empty" style="grid-column:1/-1">Профили педагогов добавит администрация. Вопросы по педагогам — у директора Ирины.</div>';
   /* schedule next 14 days */
   var sc=$("pubSchedule");var start=todayStr();var endD=new Date();endD.setDate(endD.getDate()+14);var end=todayStr(endD);
   var ls=DB.lessons.filter(function(l){return l.status!=="cancelled"&&l.date>=start&&l.date<=end;}).sort(function(a,b){return (a.date+a.start).localeCompare(b.date+b.start);});
   if(!ls.length)sc.innerHTML='<div class="empty" style="margin-top:18px">Расписание ближайших занятий скоро появится. Уточняйте у Ирины по телефону '+esc(phoneFmt())+'.</div>';
-  else{var by={};ls.forEach(function(l){(by[l.date]=by[l.date]||[]).push(l);});sc.innerHTML=Object.keys(by).sort().map(function(ds){return '<div class="sched-day"><h3>'+esc(fmtDate(ds))+'</h3>'+by[ds].map(function(l){var g=lessonGroup(l);return '<div class="lrow"><div class="time">'+esc(l.start||"")+(l.end?'–'+esc(l.end):"")+'</div><div class="what"><b>'+esc(lessonTitle(l))+'</b><span>Педагог: '+esc(l.teacherId?collName("teachers",l.teacherId):(g&&g.teacherId?collName("teachers",g.teacherId):"—"))+' · Кабинет: '+esc(l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—"))+'</span></div>'+statusChip(l.status)+'</div>';}).join("")+'</div>';}).join("");}
+  else{var by={};ls.forEach(function(l){(by[l.date]=by[l.date]||[]).push(l);});sc.innerHTML=Object.keys(by).sort().map(function(ds){return '<div class="sched-day"><h3>'+esc(fmtDate(ds))+'</h3>'+by[ds].map(function(l){var g=lessonGroup(l);return '<div class="lrow"><div class="time">'+esc(l.start||"")+(l.end?'–'+esc(l.end):"")+'</div><div class="what clickable" data-action="open-lesson" data-id="'+l.id+'"><b>'+esc(lessonTitle(l))+'</b><span>Педагог: '+esc(l.teacherId?collName("teachers",l.teacherId):(g&&g.teacherId?collName("teachers",g.teacherId):"—"))+' · Кабинет: '+esc(l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—"))+'</span></div>'+statusChip(l.status)+'</div>';}).join("")+'</div>';}).join("");}
   /* prices */
   var pr=$("pubPrices");
   pr.innerHTML=(DB.programs.filter(function(p){return p.status!=="closed";}).map(function(p){return '<div class="price-row"><div><b>'+esc(p.name)+'</b><span>'+esc([p.age,p.duration,p.lessonsCount?p.lessonsCount+" занятий":""].filter(Boolean).join(" · ")||"условия уточняйте у директора")+'</span></div><div class="pv">'+(p.price?esc(p.price):"уточняйте")+'</div></div>';}).join("")||'<div class="empty">Стоимость появится после добавления программ администрацией.</div>')+'<p class="note" style="margin-top:10px">Оплата может быть разовой, абонементом или за месяц — конкретные варианты задаёт администрация в карточке программы. Счёт выставляется в системе, оплату фиксирует администратор.</p>';
@@ -658,10 +677,58 @@ function deliverApplication(app){
 }
 
 /* ================= modal ================= */
-function openModal(html){$("modalRoot").innerHTML='<div class="modal-bg" data-close-bg><div class="modal-card" role="dialog" aria-modal="true">'+html+'</div></div>';}
-function closeModal(){$("modalRoot").innerHTML="";}
+var WM={stack:[],seq:0};
+function wmLayerById(id){return WM.stack.filter(function(l){return l.id===id;})[0]||null;}
+function wmTop(){return WM.stack[WM.stack.length-1]||null;}
+function wmSnapshot(el){var out=[];el.querySelectorAll('input,select,textarea').forEach(function(n){out.push(n.tagName+':'+(n.name||n.id||'')+':'+(n.type||'')+':'+(n.checked?'1':String(n.value)));});return out.join('|');}
+function wmIsDirty(layer){if(!layer||layer.saved)return false;var el=document.querySelector('[data-wm-layer="'+layer.id+'"]');if(!el)return false;return layer.snapshot!==wmSnapshot(el);}
+function wmShowTop(){document.querySelectorAll('.wm-layer').forEach(function(e){e.classList.remove('wm-top');});var t=wmTop();if(t){var el=document.querySelector('[data-wm-layer="'+t.id+'"]');if(el)el.classList.add('wm-top');document.body.classList.add('wm-open');}else{document.body.classList.remove('wm-open');}}
+function openModal(html,opts){
+  opts=opts||{};var layer={id:++WM.seq,kind:opts.kind||'modal',onClose:opts.onClose||null,restoreFocus:document.activeElement,saved:false,snapshot:''};
+  WM.stack.push(layer);var root=$("modalRoot");var div=document.createElement('div');
+  div.className='modal-bg wm-layer wm-'+layer.kind;div.setAttribute('data-wm-layer',layer.id);
+  div.innerHTML='<div class="modal-card wm-card wm-card-'+layer.kind+'" role="dialog" aria-modal="true"><button type="button" class="wm-close" data-close-modal aria-label="Закрыть окно">×</button>'+html+'</div>';
+  root.appendChild(div);layer.snapshot=wmSnapshot(div);wmShowTop();
+  var f=div.querySelector('input:not([type=hidden]),select,textarea');if(f)setTimeout(function(){try{f.focus({preventScroll:true});}catch(e){}},30);
+  return layer;
+}
+function wmRemoveLayers(ids,callOnClose){
+  var removed=[];WM.stack=WM.stack.filter(function(l){if(ids.indexOf(l.id)>=0){removed.push(l);return false;}return true;});
+  removed.forEach(function(l){var el=document.querySelector('[data-wm-layer="'+l.id+'"]');if(el)el.remove();});
+  wmShowTop();
+  if(callOnClose)removed.slice().reverse().forEach(function(l){if(l.onClose)try{l.onClose();}catch(e){}});
+  var t=wmTop();var target=t?t.restoreFocus:(removed.length?removed[removed.length-1].restoreFocus:null);
+  var elTop=t?document.querySelector('[data-wm-layer="'+t.id+'"]'):null;var fi=elTop?elTop.querySelector('input:not([type=hidden]),select,textarea'):null;
+  if(fi)try{fi.focus({preventScroll:true});}catch(e){}
+  else if(target&&target.isConnected&&target.focus)try{target.focus({preventScroll:true});}catch(e){}
+}
+function closeModal(force){
+  var t=wmTop();if(!t)return;
+  if(!force&&wmIsDirty(t)){openConfirm({title:'Закрыть без сохранения?',text:'В окне есть несохранённые изменения. Если закрыть окно, они будут потеряны.',confirmText:'Закрыть без сохранения',cancelText:'Продолжить редактирование',danger:true,targetLayerId:t.id});return;}
+  wmRemoveLayers([t.id],true);
+}
+function wmMarkSaved(){var t=wmTop();if(t)t.saved=true;}
+function closeAllWindows(){var ids=WM.stack.map(function(l){return l.id;});if(ids.length)wmRemoveLayers(ids,true);}
+function openPanel(html,meta){var l=openModal(html,{kind:'panel'});l.detailMeta=meta||null;return l;}
+function openConfirm(o){
+  o=o||{};var layer=openModal('<div class="wm-confirm">'+modalHead(o.title||'Подтвердить',o.text||'')+'<div class="m-acts"><button type="button" class="mini-btn wm-confirm-cancel">'+esc(o.cancelText||'Отмена')+'</button><button type="button" class="mini-btn '+(o.danger?'danger':'gold')+' wm-confirm-ok">'+esc(o.confirmText||'Подтвердить')+'</button></div></div>',{kind:'confirm'});
+  var el=document.querySelector('[data-wm-layer="'+layer.id+'"]');var ok=el.querySelector('.wm-confirm-ok'),cnl=el.querySelector('.wm-confirm-cancel');
+  cnl.onclick=function(){wmRemoveLayers([layer.id],true);};
+  ok.onclick=function(){var fn=o.onConfirm;var ids=[layer.id];if(o.targetLayerId)ids.push(o.targetLayerId);wmRemoveLayers(ids,true);if(fn)fn();};
+  setTimeout(function(){try{ok.focus({preventScroll:true});}catch(e){}},30);return layer;
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if(wmTop())closeModal();else if(!$("gate").classList.contains('hide'))$("gate").classList.add('hide');}
+});
+document.addEventListener('submit',function(e){
+  var lay=e.target.closest?e.target.closest('[data-wm-layer]'):null;if(!lay)return;
+  var id=Number(lay.getAttribute('data-wm-layer'));var layer=wmLayerById(id);if(!layer)return;layer.saved=true;
+  var btn=e.target.querySelector('button[type="submit"]');var oldText=btn?btn.textContent:'';
+  if(btn){btn.disabled=true;btn.textContent='Сохранение…';}
+  setTimeout(function(){var still=wmLayerById(id);if(still)still.saved=false;if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=oldText;}},0);
+},true);
 function modalHead(title,sub){return '<h2>'+esc(title)+'</h2>'+(sub?'<p class="msub">'+esc(sub)+'</p>':"");}
-$("modalRoot").addEventListener("click",function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute("data-close-bg")!==null&&(e.target.classList.contains("modal-bg"))){closeModal();}});
+$("modalRoot").addEventListener("click",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("modal-bg")&&e.target.classList.contains("wm-top")){closeModal();}});
 
 /* ================= generic CRUD schemas ================= */
 var SCHEMAS={
@@ -744,23 +811,24 @@ function saveEntity(coll,id,form){
   if(coll==="lessons"){
     var changed=!old||old.date!==item.date||old.start!==item.start||old.end!==item.end||old.roomId!==item.roomId||old.teacherId!==item.teacherId||old.groupId!==item.groupId;
     var g=lessonGroup(item);var tname=lessonTitle(item)+" · "+fmtDateShort(item.date)+" "+item.start;
-    if(item.status==="cancelled"){notifyParentsOfGroup(item.groupId,"Занятие отменено",tname);var tt=item.teacherId||(g&&g.teacherId);if(tt)notify("teacher",tt,"Занятие отменено",tname);}
-    else if(isNew){notifyParentsOfGroup(item.groupId,"Новое занятие",tname);var tt2=item.teacherId||(g&&g.teacherId);if(tt2)notify("teacher",tt2,"Новое занятие",tname);}
-    else if(changed){notifyParentsOfGroup(item.groupId,"Занятие изменено",tname);var tt3=item.teacherId||(g&&g.teacherId);if(tt3)notify("teacher",tt3,"Занятие изменено",tname);}
+    if(item.status==="cancelled"){notifyParentsOfGroup(item.groupId,"Занятие отменено",tname,"",{type:"lesson",id:item.id});var tt=item.teacherId||(g&&g.teacherId);if(tt)notify("teacher",tt,"Занятие отменено",tname,"",{type:"lesson",id:item.id});}
+    else if(isNew){notifyParentsOfGroup(item.groupId,"Новое занятие",tname,"",{type:"lesson",id:item.id});var tt2=item.teacherId||(g&&g.teacherId);if(tt2)notify("teacher",tt2,"Новое занятие",tname,"",{type:"lesson",id:item.id});}
+    else if(changed){notifyParentsOfGroup(item.groupId,"Занятие изменено",tname,"",{type:"lesson",id:item.id});var tt3=item.teacherId||(g&&g.teacherId);if(tt3)notify("teacher",tt3,"Занятие изменено",tname,"",{type:"lesson",id:item.id});}
   }
-  if(coll==="invoices"&&isNew&&item.childId){var ch=byId("children",item.childId);if(ch)notify("parent",ch.parentId,"Счёт выставлен",item.title+" · "+money(item.amount),ch.id);}
-  closeModal();toast(isNew?"Добавлено ✓":"Сохранено ✓");
+  if(coll==="invoices"&&isNew&&item.childId){var ch=byId("children",item.childId);if(ch)notify("parent",ch.parentId,"Счёт выставлен",item.title+" · "+money(item.amount),ch.id,{type:"invoice",id:item.id});}
+  closeModal(true);closeAllWindows();toast(isNew?"Добавлено ✓":"Сохранено ✓");
   renderPublic();renderSection();
 }
 function deleteEntity(coll,id){
   var sch=SCHEMAS[coll];var item=byId(sch.coll,id);if(!item)return;
   var used={programs:DB.groups.some(function(g){return String(g.programId)===String(id);}),groups:DB.lessons.some(function(l){return String(l.groupId)===String(id);})||DB.enrollments.some(function(e){return String(e.groupId)===String(id);}),teachers:DB.lessons.some(function(l){return String(l.teacherId)===String(id);})||DB.groups.some(function(g){return String(g.teacherId)===String(id);}),rooms:DB.lessons.some(function(l){return String(l.roomId)===String(id);})||DB.groups.some(function(g){return String(g.roomId)===String(id);})};
   if(used[coll]){toast("Нельзя удалить: запись используется в других разделах. Сначала измените связанные записи.",true);return;}
-  if(!confirm("Удалить запись безвозвратно?"))return;
+  openConfirm({title:"Удалить запись?",text:"«"+esc(item[sch.titleField]||"Запись")+"» будет удалена безвозвратно. Это действие нельзя отменить.",confirmText:"Удалить",danger:true,onConfirm:function(){
   DB[sch.coll]=DB[sch.coll].filter(function(x){return String(x.id)!==String(id);});
   if(coll==="children"){DB.enrollments=DB.enrollments.filter(function(e){return String(e.childId)!==String(id);});DB.attendance=DB.attendance.filter(function(a){return String(a.childId)!==String(id);});DB.invoices=DB.invoices.filter(function(i){return String(i.childId)!==String(id);});}
   if(coll==="parents"){DB.children.forEach(function(c){if(String(c.parentId)===String(id))c.parentId="";});}
-  save();toast("Удалено");renderPublic();renderSection();
+  save();closeAllWindows();toast("Удалено");renderPublic();renderSection();
+  }});
 }
 function entityMeta(sch,item){
   var parts=[];
@@ -788,7 +856,7 @@ function crudListHTML(key){
     if(key==="lessons")extra='<div><b>Группа:</b> '+esc(lessonTitle(it))+'</div><div><b>Дата:</b> '+esc(fmtDate(it.date))+' · '+esc(it.start||"")+(it.end?'–'+esc(it.end):"")+'</div>';
     if(key==="children"){var par=byId("parents",it.parentId);extra='<div><b>Родитель:</b> '+esc(par?par.name+" "+(par.phone||""):"—")+'</div><div><b>Группы:</b> '+esc(childGroups(it.id).map(function(g){return g.name;}).join(", ")||"—")+'</div><div><b>Возраст:</b> '+esc(ageOf(it))+'</div>';}
     var chip=it.status?statusChip(it.status):"";
-    return '<div class="ecard"><div style="display:flex;gap:8px;align-items:flex-start;justify-content:space-between"><h3>'+esc(title)+'</h3>'+chip+'</div>'+
+    return '<div class="ecard clickable" data-action="'+(key==="lessons"?"open-lesson":key==="groups"?"group-detail":key==="children"?"child-card":"open-entity-detail")+'" data-coll="'+key+'" data-id="'+it.id+'"><div style="display:flex;gap:8px;align-items:flex-start;justify-content:space-between"><h3>'+esc(title)+'</h3>'+chip+'</div>'+
       '<div class="sub">'+entityMeta(sch,it)+extra+((it.desc||it.text||it.bio)?'<div style="margin-top:7px">'+esc(String(it.desc||it.text||it.bio).slice(0,180))+'</div>':"")+'</div>'+
       '<div class="acts"><button class="mini-btn" data-action="edit-entity" data-coll="'+key+'" data-id="'+it.id+'">Изменить</button>'+
       (key==="lessons"?'<button class="mini-btn primary" data-action="open-attendance" data-id="'+it.id+'">Занятие / посещаемость</button>':"")+
@@ -831,7 +899,7 @@ function whoName(){
 function renderWorkspace(){
   var role=UI.app;if(role==="public")return;
   var items=NAV[role]||[];var newCnt=newApplicationsCount();var unread=unreadFor(role,role==="parent"?UI.parentId:(role==="teacher"?UI.teacherId:"director"));
-  $("wsSide").innerHTML='<div class="ws-brand"><img src="/photos/avatar.jpg" alt=""><div><b>Сила Притяжения</b><span>Платформа центра</span></div></div>'+
+  $("wsSide").innerHTML='<div class="ws-brand clickable" data-action="go-public" title="Открыть сайт центра"><img src="/photos/avatar.jpg" alt=""><div><b>Сила Притяжения</b><span>Платформа центра</span></div></div>'+
     '<nav class="ws-nav">'+items.map(function(it){var badge="";if(it[0]==="applications"&&newCnt>0)badge='<span class="nbadge show">'+newCnt+'</span>';if(it[0]==="messages"&&unread>0)badge='<span class="nbadge show">'+unread+'</span>';return '<button data-action="nav" data-section="'+it[0]+'" class="'+(UI.section===it[0]?"active":"")+'">'+ic(it[2])+'<span>'+esc(it[1])+'</span>'+badge+'</button>';}).join("")+'</nav>'+
     '<div class="ws-side-foot">Сайт слева в меню — публичная часть. Изменения здесь сразу видны родителям и педагогам в этом приложении.</div>';
   $("wsBottom").innerHTML=items.map(function(it){var badge="";if(it[0]==="applications"&&newCnt>0)badge='<span class="nbadge show">'+newCnt+'</span>';if(it[0]==="messages"&&unread>0)badge='<span class="nbadge show">'+unread+'</span>';return '<button data-action="nav" data-section="'+it[0]+'" class="'+(UI.section===it[0]?"active":"")+'">'+ic(it[2])+'<span>'+esc(it[1])+'</span>'+badge+'</button>';}).join("");
@@ -846,7 +914,7 @@ function renderWorkspace(){
 }
 function setSection(sec){UI.section=sec;renderWorkspace();}
 function renderSection(){
-  var c=$("wsContent");if(!c)return;var role=UI.app;var sec=UI.section;var html="";
+  var c=$("wsContent");if(!c)return;var role=UI.app;var sec=UI.section;var html="";var prevScroll=c.scrollTop;var sameSection=(UI._lastSection===sec&&UI._lastRole===role);
   if(role==="director"){
     if(sec==="dashboard")html=directorDashboard();
     else if(sec==="applications")html=directorApplications();
@@ -877,7 +945,7 @@ function renderSection(){
     else if(sec==="attendance")html=attendanceScreen(UI.attLessonId,false);
     else html=teacherToday();
   }
-  c.innerHTML='<div class="ws-content-in">'+html+'</div>';c.scrollTop=0;
+  c.innerHTML='<div class="ws-content-in">'+html+'</div>';c.scrollTop=sameSection?prevScroll:0;UI._lastSection=sec;UI._lastRole=role;
   if(SCHEMAS[sec])bindCrudSearch(sec);
   if(sec==="attendance")bindAttendanceForm();
   if(sec==="settings"&&role==="director")bindSettings();
@@ -886,7 +954,7 @@ function renderSection(){
   if(sec==="dashboard"&&role==="director"){var dp=$("dashDays"),dpr=$("dashProgram");if(dp)dp.onchange=function(){UI.dashDays=Number(dp.value);renderSection();};if(dpr)dpr.onchange=function(){UI.dashProgram=dpr.value;renderSection();};}
 }
 function emptyBox(text){return '<div class="empty" style="margin-top:14px">'+text+'</div>';}
-function latestNotifications(role,id,limit){var k=userKey(role,id);return DB.notifications.filter(function(n){return n.toRole===role&&(String(n.toId)===String(id||"")||role==="director");}).slice(0,limit||8).map(function(n){var read=n.read&&n.read[k];return '<div class="notif'+(read?" read":"")+'"><span class="dot"></span><div style="flex:1"><b>'+esc(n.title)+'</b><p>'+esc(n.text)+'</p><time>'+new Date(n.ts).toLocaleString("ru-RU")+'</time></div>'+(read?"":'<button class="mini-btn" data-action="read-notif" data-id="'+n.id+'">Прочитано</button>')+'</div>';}).join("");}
+function latestNotifications(role,id,limit){var k=userKey(role,id);return DB.notifications.filter(function(n){return n.toRole===role&&(String(n.toId)===String(id||"")||role==="director");}).slice(0,limit||8).map(function(n){var read=n.read&&n.read[k];return '<div class="notif'+(read?" read":"")+'"><span class="dot"></span><div class="ntxt" style="flex:1" data-action="open-notif" data-id="'+n.id+'"><b>'+esc(n.title)+'</b><p>'+esc(n.text)+'</p><time>'+new Date(n.ts).toLocaleString("ru-RU")+'</time></div>'+(read?"":'<button class="mini-btn" data-action="read-notif" data-id="'+n.id+'">Прочитано</button>')+'</div>';}).join("");}
 
 /* ================= director screens ================= */
 function downloadCSV(name,rows){var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x==null?"":x).replace(/"/g,'""')+'"';}).join(";");}).join("\n");var b=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);}
@@ -930,11 +998,11 @@ function directorDashboard(){
   kpi(money(expenses),"Расходы","за период")+
   kpi(money(revenue-expenses-teacherPays),"Прибыль","минус выплаты педагогам: "+money(teacherPays))+
   '</div>'+
-  '<div class="grid2"><div class="panel"><h3>Ближайшие занятия</h3>'+(upcoming.length?upcoming.map(function(l){return '<div class="rowline"><div class="grow"><b>'+esc(lessonTitle(l))+'</b><span>'+esc(fmtDate(l.date))+' · '+esc(l.start||"")+'</span></div>'+statusChip(l.status)+'<button class="mini-btn" data-action="open-attendance" data-id="'+l.id+'">Открыть</button></div>';}).join(""):emptyBox("Занятий пока нет. Создайте расписание во вкладке «Расписание»."))+'</div>'+
+  '<div class="grid2"><div class="panel"><h3>Ближайшие занятия</h3>'+(upcoming.length?upcoming.map(function(l){return '<div class="rowline"><div class="grow clickable" data-action="open-lesson" data-id="'+l.id+'"><b>'+esc(lessonTitle(l))+'</b><span>'+esc(fmtDate(l.date))+' · '+esc(l.start||"")+'</span></div>'+statusChip(l.status)+'<button class="mini-btn" data-action="open-lesson" data-id="'+l.id+'">Открыть</button></div>';}).join(""):emptyBox("Занятий пока нет. Создайте расписание во вкладке «Расписание»."))+'</div>'+
   '<div class="panel"><h3>Популярность программ и загрузка педагогов</h3><div class="note" style="margin-top:8px"><b>Программы по числу учеников:</b><br>'+(progPop.length?progPop.map(function(x){return esc(x.p.name)+": "+x.cnt;}).join("<br>"):"—")+'</div><div class="note" style="margin-top:12px"><b>Педагоги, занятий впереди:</b><br>'+(teacherLoad.length?teacherLoad.map(function(x){return esc(x.t.name)+": "+x.cnt;}).join("<br>"):"—")+'</div><div class="note" style="margin-top:12px"><b>Посещаемость:</b> '+attRate+'% ('+attDone+' отметок). <b>Отток:</b> '+churn+'.</div></div></div>'+
-  '<div class="panel"><h3>Долги по счетам</h3>'+(unpaid.length?unpaid.map(function(i){var ch=byId("children",i.childId);return '<div class="rowline"><div class="grow"><b>'+esc(i.title)+'</b><span>'+esc(ch?ch.name:"—")+' · '+money(i.amount)+'</span></div>'+statusChip(i.status)+'<button class="mini-btn gold" data-action="pay-invoice" data-id="'+i.id+'">Фиксировать оплату</button></div>';}).join(""):emptyBox("Неоплаченных счетов нет."))+'</div>'+
+  '<div class="panel"><h3>Долги по счетам</h3>'+(unpaid.length?unpaid.map(function(i){var ch=byId("children",i.childId);return '<div class="rowline"><div class="grow clickable" data-action="open-invoice" data-id="'+i.id+'"><b>'+esc(i.title)+'</b><span>'+esc(ch?ch.name:"—")+' · '+money(i.amount)+'</span></div>'+statusChip(i.status)+'<button class="mini-btn gold" data-action="pay-invoice" data-id="'+i.id+'">Фиксировать оплату</button></div>';}).join(""):emptyBox("Неоплаченных счетов нет."))+'</div>'+
   '<div class="grid2"><div class="panel"><h3>Выручка по месяцам</h3><div class="bars-wrap"><div class="bars">'+revByMonth.map(function(x){return '<div class="bar-col"><div class="bar'+(x.v===revMax&&x.v>0?" gold":"")+'" title="'+esc(money(x.v))+'" style="height:'+(x.v?Math.max(5,Math.round(x.v/revMax*100)):2)+'%"></div></div>';}).join("")+'</div><div class="bars-labels">'+revByMonth.map(function(x){return '<span>'+esc(new Date(x.k+"-02").toLocaleDateString("ru-RU",{month:"short"}))+'</span>';}).join("")+'</div></div><p class="note" style="margin-top:10px">Оплаченные счета по дате фиксации оплаты. Отмен занятий за период: <b>'+cancelledPeriod+'</b>.</p></div>'+
-  '<div class="panel"><h3>Заполняемость групп</h3>'+(occRows.length?occRows.map(function(r){return '<div class="occ-row"><span><b>'+esc(r.g.name)+'</b></span><div class="occ-track"><div class="occ-fill" style="width:'+r.pct+'%"></div></div><span>'+r.cnt+(r.cap?' / '+r.cap:"")+' · '+r.pct+'%</span></div>';}).join(""):emptyBox("Групп с указанной вместимостью пока нет."))+'</div></div>'+
+  '<div class="panel"><h3>Заполняемость групп</h3>'+(occRows.length?occRows.map(function(r){return '<div class="occ-row clickable" data-action="group-detail" data-id="'+r.g.id+'"><span><b>'+esc(r.g.name)+'</b></span><div class="occ-track"><div class="occ-fill" style="width:'+r.pct+'%"></div></div><span>'+r.cnt+(r.cap?' / '+r.cap:"")+' · '+r.pct+'%</span></div>';}).join(""):emptyBox("Групп с указанной вместимостью пока нет."))+'</div></div>'+
   '<div class="panel"><h3>Уведомления системы</h3>'+(latestNotifications("director","director",8)||emptyBox("Нет уведомлений"))+'</div>';
 }
 function kpi(v,l,s){return '<div class="kpi"><div class="kv">'+esc(v)+'</div><div class="kl">'+esc(l)+'</div><div class="ks">'+esc(s||"")+'</div></div>';}
@@ -942,7 +1010,7 @@ function directorApplications(){
   var cols=Object.keys(STAGES).map(function(st){
     var arr=DB.applications.filter(function(a){return a.stage===st;}).sort(function(a,b){return b.ts-a.ts;});
     return '<div class="pipe-col"><h3>'+esc(STAGES[st])+'<span class="cnt">'+arr.length+'</span></h3>'+(arr.map(function(a){
-      return '<div class="app-card"><b>'+esc(a.childName?("Ребёнок: "+a.childName):(a.parentName||"Заявка"))+'</b><span>'+esc(a.parentName||"")+' · '+esc(a.phone||"")+'</span><span>'+esc(a.programName||(a.groupId?collName("groups",a.groupId):"Программу выбирает Ирина"))+'</span><span>'+new Date(a.ts).toLocaleString("ru-RU")+'</span>'+(a.delivered&&a.delivered.length?'<span>Доставлено: '+esc(a.delivered.join(", "))+'</span>':"")+'<div class="acts"><button class="mini-btn primary" data-action="open-application" data-id="'+a.id+'">Открыть</button></div></div>';
+      return '<div class="app-card clickable" data-action="open-application" data-id="'+a.id+'"><b>'+esc(a.childName?("Ребёнок: "+a.childName):(a.parentName||"Заявка"))+'</b><span>'+esc(a.parentName||"")+' · '+esc(a.phone||"")+'</span><span>'+esc(a.programName||(a.groupId?collName("groups",a.groupId):"Программу выбирает Ирина"))+'</span><span>'+new Date(a.ts).toLocaleString("ru-RU")+'</span>'+(a.delivered&&a.delivered.length?'<span>Доставлено: '+esc(a.delivered.join(", "))+'</span>':"")+'<div class="acts"><button class="mini-btn primary" data-action="open-application" data-id="'+a.id+'">Открыть</button></div></div>';
     }).join("")||'<div class="note" style="margin-top:10px">Пусто</div>')+'</div>';
   }).join("");
   return '<div class="toolbar"><div><h2 style="font-size:22px">CRM: заявки</h2><span class="note">Новые заявки с сайта, этапы обработки, история действий и ответственный.</span></div></div><div class="pipeline">'+cols+'</div>';
@@ -951,7 +1019,7 @@ function appHistory(app,text){app.history=app.history||[];app.history.unshift({t
 function openApplication(id){
   var a=byId("applications",id);if(!a)return;
   var stageOpts=Object.keys(STAGES).map(function(k){return '<option value="'+k+'"'+(a.stage===k?" selected":"")+'>'+STAGES[k]+'</option>';}).join("");
-  openModal('<div>'+modalHead("Заявка №"+String(a.id).slice(-6),"От: "+(a.parentName||"—")+" · "+(a.phone||"—"))+
+  openPanel('<div>'+modalHead("Заявка №"+String(a.id).slice(-6),"От: "+(a.parentName||"—")+" · "+(a.phone||"—"))+
   '<div class="frow"><div><label class="fl">Этап воронки</label><select class="inp" id="appStage">'+stageOpts+'</select></div><div><label class="fl">Ответственный</label><input class="inp" id="appResp" value="'+esc(a.responsible||"")+'" placeholder="Например: Ирина"></div>'+
   '<div><label class="fl">Группа для пробного / зачисления</label><select class="inp" id="appGroup"><option value="">Не выбрана</option>'+DB.groups.map(function(g){return '<option value="'+g.id+'"'+(String(a.groupId||"")===String(g.id)?" selected":"")+'>'+esc(lessonTitle({groupId:g.id}))+'</option>';}).join("")+'</select></div>'+
   '<div><label class="fl">Дата пробного</label><input class="inp" id="appTrialDate" type="date"></div><div><label class="fl">Время пробного</label><input class="inp" id="appTrialTime" type="time" value="17:00"></div><div><label class="fl">Телефон</label><input class="inp" value="'+esc(a.phone||"")+'" disabled></div></div>'+
@@ -959,11 +1027,11 @@ function openApplication(id){
   '<label class="fl">История действий</label><div>'+((a.history||[]).map(function(h){return '<div class="rowline"><div class="grow"><span>'+new Date(h.ts).toLocaleString("ru-RU")+'</span><b style="display:block;font-weight:600">'+esc(h.text)+'</b></div></div>';}).join("")||'<p class="note">Нет записей</p>')+'</div>'+
   '<div class="m-acts"><button type="button" class="mini-btn" data-close-modal>Закрыть</button><button type="button" class="mini-btn" id="appSave">Сохранить этап</button><button type="button" class="mini-btn primary" id="appTrial">Назначить пробное</button><button type="button" class="mini-btn gold" id="appEnroll">Зачислить ребёнка</button></div></div>');
   function syncFromForm(){a.stage=$("appStage").value;a.responsible=$("appResp").value.trim();a.groupId=$("appGroup").value;}
-  $("appSave").onclick=function(){syncFromForm();appHistory(a,"Этап изменён на «"+STAGES[a.stage]+"», ответственный: "+(a.responsible||"не назначен"));save();closeModal();toast("Заявка сохранена");renderSection();};
+  $("appSave").onclick=function(){syncFromForm();appHistory(a,"Этап изменён на «"+STAGES[a.stage]+"», ответственный: "+(a.responsible||"не назначен"));save();closeModal(true);toast("Заявка сохранена");renderSection();};
   $("appTrial").onclick=function(){syncFromForm();var d=$("appTrialDate").value,t=$("appTrialTime").value||"17:00";if(!a.groupId){toast("Выберите группу для пробного занятия",true);return;}if(!d){toast("Укажите дату пробного",true);return;}
     var lesson={id:uid(),groupId:a.groupId,date:d,start:t,end:"",teacherId:"",roomId:"",topic:"Пробное занятие: "+(a.childName||a.parentName||""),status:"scheduled"};var conf=lessonConflict(lesson);if(conf.length){toast("Конфликт расписания у педагога или кабинета",true);return;}
     DB.lessons.unshift(lesson);a.stage="trial";appHistory(a,"Назначено пробное занятие: "+fmtDateShort(d)+" в "+t);if(a.parentName){/* parent may not exist yet: notification will bind after enrollment via phone lookup later */}
-    save();closeModal();toast("Пробное назначено ✓");renderPublic();renderSection();};
+    save();closeModal(true);toast("Пробное назначено ✓");renderPublic();renderSection();};
   $("appEnroll").onclick=function(){syncFromForm();if(!a.groupId){toast("Выберите группу для зачисления",true);return;}
     var g=byId("groups",a.groupId);if(g&&Number(g.capacity)>0&&groupCount(g.id)>=Number(g.capacity)){toast("В группе нет свободных мест",true);return;}
     var parent=(a.parentId?byId("parents",a.parentId):null)||DB.parents.filter(function(p){return String(p.phone||"").replace(/\D/g,"")===String(a.phone||"").replace(/\D/g,"")&&a.phone;})[0];
@@ -971,8 +1039,8 @@ function openApplication(id){
     var child=(a.childId?byId("children",a.childId):null)||DB.children.filter(function(c){return String(c.parentId)===String(parent.id)&&c.name===(a.childName||"Ребёнок");})[0];
     if(!child){child={id:uid(),name:a.childName||"Ребёнок",birth:"",ageText:a.ageText||"",parentId:parent.id,photo:"",notes:"",archived:false};DB.children.unshift(child);}
     if(!DB.enrollments.some(function(e){return String(e.childId)===String(child.id)&&String(e.groupId)===String(a.groupId);})){DB.enrollments.unshift({id:uid(),childId:child.id,groupId:a.groupId,ts:Date.now()});}
-    a.stage="enrolled";a.childId=child.id;a.parentId=parent.id;appHistory(a,"Ребёнок зачислен в группу "+(g?g.name:"")+" (создан профиль родителя и ребёнка)");notify("parent",parent.id,"Ребёнок зачислен",child.name+" добавлен(а) в группу "+(g?g.name:"")+".",child.id);
-    save();closeModal();toast("Ребёнок зачислен ✓");renderPublic();renderSection();};
+    a.stage="enrolled";a.childId=child.id;a.parentId=parent.id;appHistory(a,"Ребёнок зачислен в группу "+(g?g.name:"")+" (создан профиль родителя и ребёнка)");notify("parent",parent.id,"Ребёнок зачислен",child.name+" добавлен(а) в группу "+(g?g.name:"")+".",child.id,{type:"child",id:child.id});
+    save();closeModal(true);toast("Ребёнок зачислен ✓");renderPublic();renderSection();};
 }
 function directorStudents(){
   return '<div class="grid2"><div><div class="toolbar" style="margin-bottom:10px"><h3 style="font-size:18px">Родители</h3><div class="sp"></div><button class="mini-btn gold" data-action="new-entity" data-coll="parents">'+ic("plus")+' Родитель</button></div><div id="parentsList">'+crudListHTML("parents")+'</div></div>'+
@@ -981,7 +1049,7 @@ function directorStudents(){
 function directorSchedule(){
   var lessons=DB.lessons.slice().sort(function(a,b){return (a.date+a.start).localeCompare(b.date+b.start);});
   return '<div class="toolbar"><div><h2 style="font-size:22px">Расписание</h2><span class="note">Занятия, кабинеты и педагоги. При сохранении проверяются пересечения.</span></div><div class="sp"></div><button class="mini-btn gold" data-action="new-entity" data-coll="lessons">'+ic("plus")+' Создать занятие</button></div>'+
-  (lessons.length?'<div>'+lessons.map(function(l){var g=lessonGroup(l);return '<div class="lrow"><div class="time">'+esc(fmtDateShort(l.date))+'<br><span style="font-size:13px;color:var(--mut)">'+esc(l.start||"")+(l.end?'–'+esc(l.end):"")+'</span></div><div class="what"><b>'+esc(lessonTitle(l))+(l.topic?' · '+esc(l.topic):"")+'</b><span>Педагог: '+esc(l.teacherId?collName("teachers",l.teacherId):(g&&g.teacherId?collName("teachers",g.teacherId):"—"))+' · Кабинет: '+esc(l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—"))+' · Учеников: '+groupCount(l.groupId)+'</span></div>'+statusChip(l.status)+'<button class="mini-btn" data-action="open-attendance" data-id="'+l.id+'">Занятие</button><button class="mini-btn" data-action="edit-entity" data-coll="lessons" data-id="'+l.id+'">Изменить</button>'+(l.status==="cancelled"?'<button class="mini-btn" data-action="restore-lesson" data-id="'+l.id+'">Вернуть</button>':'<button class="mini-btn danger" data-action="cancel-lesson" data-id="'+l.id+'">Отменить</button>')+'</div>';}).join("")+'</div>':emptyBox("Занятий пока нет. Сначала создайте программу, группу, педагога и кабинет — затем занятие."))
+  (lessons.length?'<div>'+lessons.map(function(l){var g=lessonGroup(l);return '<div class="lrow"><div class="time">'+esc(fmtDateShort(l.date))+'<br><span style="font-size:13px;color:var(--mut)">'+esc(l.start||"")+(l.end?'–'+esc(l.end):"")+'</span></div><div class="what clickable" data-action="open-lesson" data-id="'+l.id+'"><b>'+esc(lessonTitle(l))+(l.topic?' · '+esc(l.topic):"")+'</b><span>Педагог: '+esc(l.teacherId?collName("teachers",l.teacherId):(g&&g.teacherId?collName("teachers",g.teacherId):"—"))+' · Кабинет: '+esc(l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—"))+' · Учеников: '+groupCount(l.groupId)+'</span></div>'+statusChip(l.status)+'<button class="mini-btn" data-action="open-attendance" data-id="'+l.id+'">Занятие</button><button class="mini-btn" data-action="edit-entity" data-coll="lessons" data-id="'+l.id+'">Изменить</button>'+(l.status==="cancelled"?'<button class="mini-btn" data-action="restore-lesson" data-id="'+l.id+'">Вернуть</button>':'<button class="mini-btn danger" data-action="cancel-lesson" data-id="'+l.id+'">Отменить</button>')+'</div>';}).join("")+'</div>':emptyBox("Занятий пока нет. Сначала создайте программу, группу, педагога и кабинет — затем занятие."))
   +'<div class="panel"><h3>Новости и события на сайте</h3><div style="margin-top:12px">'+renderCrudScreenInner("news")+'</div></div>';
 }
 function renderCrudScreenInner(key){ /* compact list without toolbar for embedded blocks */
@@ -1006,7 +1074,7 @@ function bindAttendanceForm(){
   var f=$("attForm");if(!f||f.dataset.bound)return;f.dataset.bound="1";
   f.addEventListener("submit",function(e){e.preventDefault();var lid=f.getAttribute("data-lesson");var l=byId("lessons",lid);if(!l)return;
     groupChildren(l.groupId).forEach(function(ch){var sel=f.querySelector('[name="att_'+ch.id+'"]');if(!sel)return;var st=sel.value;var ex=DB.attendance.filter(function(a){return String(a.lessonId)===String(lid)&&String(a.childId)===String(ch.id);})[0];if(ex){ex.status=st;ex.ts=Date.now();}else DB.attendance.unshift({id:uid(),lessonId:lid,childId:ch.id,status:st,ts:Date.now()});
-      if(st==="absent"||st==="late"||st==="excused"){var par=byId("parents",ch.parentId);if(par)notify("parent",par.id,"Посещаемость",ch.name+": "+STATUS_LABEL[st]+" · "+lessonTitle(l)+" "+fmtDateShort(l.date),ch.id);}});
+      if(st==="absent"||st==="late"||st==="excused"){var par=byId("parents",ch.parentId);if(par)notify("parent",par.id,"Посещаемость",ch.name+": "+STATUS_LABEL[st]+" · "+lessonTitle(l)+" "+fmtDateShort(l.date),ch.id,{type:"lesson",id:lid});}});
     l.status="done";var comment=($("attComment")||{}).value||"";if(comment.trim()){groupChildren(l.groupId).forEach(function(ch){var par=byId("parents",ch.parentId);if(par)sendMessage(UI.app==="teacher"?"teacher":"director",UI.app==="teacher"?UI.teacherId:"director","parent",par.id,"По занятию «"+lessonTitle(l)+"»: "+comment.trim(),ch.id);});}
     save();toast("Посещаемость сохранена ✓");renderPublic();renderSection();});
 }
@@ -1019,7 +1087,7 @@ function directorFinance(){
   var byProg={};DB.invoices.filter(function(i){return i.status==="paid";}).forEach(function(i){var pid=i.programId||(i.groupId?(programOfGroup(byId("groups",i.groupId))||{}).id:"");var key=pid||"Без программы";byProg[key]=(byProg[key]||0)+Number(i.amount||0);});
   return '<div class="toolbar"><div><h2 style="font-size:22px">Финансы</h2><span class="note">Начисления и ручная фиксация оплат. Платёжный провайдер не подключён — система не имитирует оплату.</span></div><div class="sp"></div><button class="mini-btn gold" data-action="new-entity" data-coll="invoices">'+ic("plus")+' Выставить счёт</button></div>'+
   '<div class="kpis">'+kpi(money(charged),"Начислено","все счета") + kpi(money(paid),"Оплачено","зафиксировано администратором") + kpi(money(debt),"Долг","неоплаченные счета") + kpi(money(paid-expenses-tpays),"Чистый результат","расходы "+money(expenses)+" · педагогам "+money(tpays))+'</div>'+
-  '<div class="grid2"><div class="panel"><h3>Счета</h3>'+(DB.invoices.length?DB.invoices.slice().sort(function(a,b){return (a.ts||0)-(b.ts||0);}).map(function(i){var ch=byId("children",i.childId);return '<div class="rowline"><div class="grow"><b>'+esc(i.title)+' · '+money(i.amount)+'</b><span>'+esc(ch?ch.name:"—")+(i.due?' · срок: '+esc(fmtDateShort(i.due)):"")+(i.status==="paid"?' · '+(i.method||"оплата зафиксирована")+" "+esc(fmtDateShort(i.paidAt||"")):"")+'</span></div>'+statusChip(i.status)+(i.status!=="paid"?'<button class="mini-btn gold" data-action="pay-invoice" data-id="'+i.id+'">Фиксировать оплату</button>':"")+'</div>';}).join(""):emptyBox("Счетов пока нет."))+'</div>'+
+  '<div class="grid2"><div class="panel"><h3>Счета</h3>'+(DB.invoices.length?DB.invoices.slice().sort(function(a,b){return (a.ts||0)-(b.ts||0);}).map(function(i){var ch=byId("children",i.childId);return '<div class="rowline"><div class="grow clickable" data-action="open-invoice" data-id="'+i.id+'"><b>'+esc(i.title)+' · '+money(i.amount)+'</b><span>'+esc(ch?ch.name:"—")+(i.due?' · срок: '+esc(fmtDateShort(i.due)):"")+(i.status==="paid"?' · '+(i.method||"оплата зафиксирована")+" "+esc(fmtDateShort(i.paidAt||"")):"")+'</span></div>'+statusChip(i.status)+(i.status!=="paid"?'<button class="mini-btn gold" data-action="pay-invoice" data-id="'+i.id+'">Фиксировать оплату</button>':"")+'</div>';}).join(""):emptyBox("Счетов пока нет."))+'</div>'+
   '<div><div class="panel"><h3>Доходность программ (оплачено)</h3>'+(Object.keys(byProg).length?Object.keys(byProg).map(function(k){return '<div class="rowline"><div class="grow"><b>'+esc(k==="Без программы"?"Без программы":collName("programs",k))+'</b></div><b>'+money(byProg[k])+'</b></div>';}).join(""):emptyBox("Оплаченных счетов пока нет."))+'</div>'+
   '<div class="panel"><h3>Расход</h3><form id="expForm"><div class="frow"><div><label class="fl">Название</label><input class="inp" name="title" required placeholder="Аренда, материалы..."></div><div><label class="fl">Сумма, ₽</label><input class="inp" name="amount" type="number" min="0" step="any" required></div><div><label class="fl">Дата</label><input class="inp" name="date" type="date" value="'+todayStr()+'"></div><div><label class="fl">Категория</label><input class="inp" name="category" placeholder="Прочее"></div></div><button class="mini-btn primary" style="margin-top:12px" type="submit">Добавить расход</button></form>'+
   (DB.expenses.length?DB.expenses.map(function(x){return '<div class="rowline"><div class="grow"><b>'+esc(x.title)+'</b><span>'+esc(fmtDateShort(x.date))+' · '+esc(x.category||"")+'</span></div><b>'+money(x.amount)+'</b></div>';}).join(""):"")+'</div>'+
@@ -1036,7 +1104,7 @@ function openPayModal(id){
   '<div class="hint-box" style="margin-top:0"><b>'+esc(inv.title)+'</b><br>'+esc(ch?ch.name:"")+' · '+money(inv.amount)+'</div>'+
   '<div class="frow"><div><label class="fl">Дата оплаты</label><input class="inp" name="paidAt" type="date" value="'+todayStr()+'"></div><div><label class="fl">Способ</label><select class="inp" name="method"><option>Карта</option><option>СБП</option><option>Наличные</option><option>Перевод</option><option>Другое</option></select></div></div>'+
   '<div class="m-acts"><button type="button" class="mini-btn" data-close-modal>Отмена</button><button type="submit" class="mini-btn gold">Подтвердить оплату</button></div></form>');
-  $("payForm").addEventListener("submit",function(e){e.preventDefault();var v=gatherForm(e.target);inv.status="paid";inv.paidAt=v.paidAt||todayStr();inv.method=v.method;inv.paidTs=Date.now();if(ch)notify("parent",ch.parentId,"Оплата зафиксирована",inv.title+" · "+money(inv.amount),ch.id);save();closeModal();toast("Оплата зафиксирована ✓");renderSection();});
+  $("payForm").addEventListener("submit",function(e){e.preventDefault();var v=gatherForm(e.target);inv.status="paid";inv.paidAt=v.paidAt||todayStr();inv.method=v.method;inv.paidTs=Date.now();if(ch)notify("parent",ch.parentId,"Оплата зафиксирована",inv.title+" · "+money(inv.amount),ch.id,{type:"invoice",id:inv.id});save();closeAllWindows();toast("Оплата зафиксирована ✓");renderSection();});
 }
 function directorSettings(){
   var s=DB.settings;
@@ -1066,7 +1134,7 @@ function bindSettings(){
   $("stChangePass").onclick=function(){var a=$("stNewPass").value,b=$("stNewPass2").value;if(a.length<4){toast("Новый пароль — от 4 символов",true);return;}if(a!==b){toast("Пароли не совпадают",true);return;}if(!s.ownerSalt)s.ownerSalt=randHex(16);ownerHashFor(a).then(function(h){s.ownerHash=h;save();$("stNewPass").value="";$("stNewPass2").value="";toast("Пароль изменён ✓");});};
   $("stLock").onclick=function(){lockDirector();};
   $("stExport").onclick=function(){var b=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="silap-platform-backup.json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);};
-  $("stReset").onclick=function(){if(!confirm("Сбросить все данные платформы на этом устройстве?"))return;localStorage.removeItem(DBKEY);try{sessionStorage.removeItem("silap_director_unlocked");}catch(e){}location.reload();};
+  $("stReset").onclick=function(){openConfirm({title:"Сбросить данные устройства?",text:"Все данные платформы на этом устройстве будут удалены безвозвратно.",confirmText:"Сбросить данные",danger:true,onConfirm:function(){localStorage.removeItem(DBKEY);try{sessionStorage.removeItem("silap_director_unlocked");}catch(e){}location.reload();}});};
 }
 
 /* ================= Web Push (director device) ================= */
@@ -1114,7 +1182,7 @@ function openGate(){
   $("gate").classList.remove("hide");setTimeout(function(){var el=$("gatePass");if(el)el.focus();},60);
 }
 $("gateCancel").addEventListener("click",function(){$("gate").classList.add("hide");});
-$("gateReset").addEventListener("click",function(){if(!confirm("Сбросить пароль директора? Откроется создание нового пароля."))return;DB.settings.ownerHash="";DB.settings.ownerSalt="";save();openGate();toast("Пароль сброшен — придумайте новый",true);});
+$("gateReset").addEventListener("click",function(){openConfirm({title:"Сбросить пароль директора?",text:"Текущий пароль перестанет действовать, и откроется создание нового пароля.",confirmText:"Сбросить пароль",danger:true,onConfirm:function(){DB.settings.ownerHash="";DB.settings.ownerSalt="";save();openGate();toast("Пароль сброшен — придумайте новый",true);}});});
 $("gateForm").addEventListener("submit",function(e){e.preventDefault();var pw=$("gatePass").value;
   if(!DB.settings.ownerHash){var pw2=$("gatePass2").value;if(pw.length<4){toast("Пароль должен быть от 4 символов",true);return;}if(pw!==pw2){toast("Пароли не совпадают",true);return;}if(!DB.settings.ownerSalt)DB.settings.ownerSalt=randHex(16);ownerHashFor(pw).then(function(h){DB.settings.ownerHash=h;save();toast("Пароль директора установлен ✓");unlockDirector();});}
   else ownerHashFor(pw).then(function(h){if(h===DB.settings.ownerHash)unlockDirector();else{toast("Неверный пароль",true);$("gatePass").value="";$("gatePass").focus();}});
@@ -1155,7 +1223,7 @@ function parentHome(){
   kpi(up.length,"Ближайших занятий","по группам: "+groups.map(function(g){return g.name;}).join(", ")||"—")+
   kpi(att.present+att.late,"Посещено","пропусков: "+att.absent+" · по уважительной: "+att.excused)+
   kpi(money(bal.due),"К оплате",bal.invoices.filter(function(i){return i.status==="paid";}).length+" оплачено")+'</div>'+
-  '<div class="grid2"><div class="panel"><h3>Ближайшие занятия</h3>'+(up.length?up.slice(0,5).map(function(l){var g=lessonGroup(l);return '<div class="rowline"><div class="grow"><b>'+esc(lessonTitle(l))+'</b><span>'+esc(fmtDate(l.date))+' · '+esc(l.start||"")+' · '+esc(l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—"))+'</span></div></div>';}).join(""):emptyBox("Ближайших занятий нет в расписании."))+
+  '<div class="grid2"><div class="panel"><h3>Ближайшие занятия</h3>'+(up.length?up.slice(0,5).map(function(l){var g=lessonGroup(l);return '<div class="rowline"><div class="grow clickable" data-action="open-lesson" data-id="'+l.id+'"><b>'+esc(lessonTitle(l))+'</b><span>'+esc(fmtDate(l.date))+' · '+esc(l.start||"")+' · '+esc(l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—"))+'</span></div></div>';}).join(""):emptyBox("Ближайших занятий нет в расписании."))+
   '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="mini-btn gold" data-action="parent-absence">Сообщить об отсутствии</button><button class="mini-btn" data-action="nav" data-section="schedule">Всё расписание</button></div></div>'+
   '<div><div class="panel"><h3>Важные сообщения центра</h3>'+(latestNotifications("parent",p.id,8)||emptyBox("Новых сообщений нет."))+'</div>'+
   '<div class="panel"><h3>Профиль ребёнка</h3><div class="note" style="margin-top:8px;line-height:1.7"><b>ФИО:</b> '+esc(ch.name)+'<br><b>Дата рождения:</b> '+esc(ch.birth?fmtDateShort(ch.birth):(ch.ageText||"—"))+'<br><b>Группы:</b> '+esc(groups.map(function(g){return g.name;}).join(", ")||"—")+'<br><b>Педагоги:</b> '+esc(groups.map(function(g){return g.teacherId?collName("teachers",g.teacherId):"";}).filter(Boolean).join(", ")||"—")+(ch.notes?'<br><b>Заметка центра:</b> '+esc(ch.notes):"")+'</div></div></div></div>';
@@ -1168,7 +1236,7 @@ function parentPrograms(){
     var gs=DB.groups.filter(function(g){return String(g.programId)===String(pr.id)&&g.status!=="closed";});
     var media=pr.photo?'<img src="'+esc(pr.photo)+'" alt="">':esc(initials(pr.name));
     var ghtml=gs.length?gs.map(function(g){var cnt=groupCount(g.id);var free=Number(g.capacity)>0?Math.max(0,Number(g.capacity)-cnt):null;return '<div class="rowline"><div class="grow"><b>'+esc(g.name)+'</b><span>'+esc(g.teacherId?collName("teachers",g.teacherId):"педагог уточняется")+' · '+(free===null?"места уточняйте":(free>0?"свободно мест: "+free:"мест нет"))+'</span></div>'+(free===0?'<span class="chip red">Мест нет</span>':'<button class="mini-btn gold" data-action="parent-enroll" data-program="'+pr.id+'" data-group="'+g.id+'">Записаться</button>')+'</div>';}).join(""):'<div class="rowline"><div class="grow"><b>Группы уточняются</b><span>Оставьте заявку — администратор подберёт группу под возраст ребёнка.</span></div><button class="mini-btn gold" data-action="parent-enroll" data-program="'+pr.id+'" data-group="">Оставить заявку</button></div>';
-    return '<article class="pcard"><div class="ph">'+media+'</div><div class="bd"><h3>'+esc(pr.name)+'</h3>'+(pr.age?'<div><span class="chip">'+esc(pr.age)+'</span></div>':"")+(pr.desc?'<p>'+esc(pr.desc)+'</p>':"")+'<div>'+ghtml+'</div></div></article>';
+    return '<article class="pcard clickable" data-action="open-program" data-id="'+pr.id+'"><div class="ph">'+media+'</div><div class="bd"><h3>'+esc(pr.name)+'</h3>'+(pr.age?'<div><span class="chip">'+esc(pr.age)+'</span></div>':"")+(pr.desc?'<p>'+esc(pr.desc)+'</p>':"")+'<div>'+ghtml+'</div></div></article>';
   }).join("");
   return '<div class="toolbar"><div><h2 style="font-size:22px">Программы и запись</h2><span class="note">Выберите программу и группу — заявка уйдёт администратору, после подтверждения ребёнок появится в расписании.</span></div><div class="sp"></div><button class="mini-btn gold" data-action="parent-add-child">+ Добавить ребёнка</button></div>'+childSwitcherHTML()+'<div class="grid-cards" style="margin-top:16px">'+(cards||'<div class="empty" style="grid-column:1/-1">Программ пока нет.</div>')+'</div>';
 }
@@ -1195,7 +1263,7 @@ function openParentEnroll(programId,groupId){
     if(!child){toast("Выберите ребёнка",true);return;}
     UI.childId=child.id;
     var app={id:uid(),ts:Date.now(),stage:"new",parentId:p.id,childId:child.id,parentName:p.name,childName:child.name,ageText:child.ageText||v.ageText||"",phone:p.phone||"",programName:pr?pr.name:"",groupId:groupId||"",when:"",comment:v.comment||"",responsible:"",delivered:[],history:[{ts:Date.now(),text:"Заявка из кабинета родителя"}]};
-    DB.applications.unshift(app);notify("director","director","Новая заявка из кабинета родителя",child.name+" · "+(pr?pr.name:"")+(g?" · группа "+g.name:""));save();
+    DB.applications.unshift(app);notify("director","director","Новая заявка из кабинета родителя",child.name+" · "+(pr?pr.name:"")+(g?" · группа "+g.name:""),"",{type:"application",id:app.id});save();
     closeModal();toast("Заявка отправлена администратору ✓");
     if(typeof deliverApplication==="function")deliverApplication(app);
     renderSection();});
@@ -1203,7 +1271,7 @@ function openParentEnroll(programId,groupId){
 function parentSchedule(){
   var ch=currentChild();if(!ch)return emptyBox("Сначала выберите ребёнка.");
   var up=upcomingForChild(ch.id);var past=DB.lessons.filter(function(l){return childGroups(ch.id).map(function(g){return String(g.id);}).indexOf(String(l.groupId))>=0&&l.date<todayStr();}).sort(function(a,b){return (b.date+b.start).localeCompare(a.date+a.start);}).slice(0,10);
-  function row(l){var g=lessonGroup(l);return '<div class="lrow"><div class="time">'+esc(fmtDateShort(l.date))+'<br><span style="font-size:13px;color:var(--mut)">'+esc(l.start||"")+(l.end?'–'+esc(l.end):"")+'</span></div><div class="what"><b>'+esc(lessonTitle(l))+'</b><span>Педагог: '+esc(l.teacherId?collName("teachers",l.teacherId):(g&&g.teacherId?collName("teachers",g.teacherId):"—"))+' · Кабинет: '+esc(l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—"))+'</span></div>'+statusChip(l.status)+'</div>';}
+  function row(l){var g=lessonGroup(l);return '<div class="lrow"><div class="time">'+esc(fmtDateShort(l.date))+'<br><span style="font-size:13px;color:var(--mut)">'+esc(l.start||"")+(l.end?'–'+esc(l.end):"")+'</span></div><div class="what clickable" data-action="open-lesson" data-id="'+l.id+'"><b>'+esc(lessonTitle(l))+'</b><span>Педагог: '+esc(l.teacherId?collName("teachers",l.teacherId):(g&&g.teacherId?collName("teachers",g.teacherId):"—"))+' · Кабинет: '+esc(l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—"))+'</span></div>'+statusChip(l.status)+'</div>';}
   return '<div class="toolbar"><div><h2 style="font-size:22px">Расписание</h2></div></div>'+childSwitcherHTML()+
   '<h3 style="margin-top:18px">Ближайшие занятия</h3>'+(up.length?up.map(row).join(""):emptyBox("Занятий впереди нет."))+
   '<h3 style="margin-top:24px">Прошедшие</h3>'+(past.length?past.map(row).join(""):emptyBox("Прошедших занятий пока нет."));
@@ -1221,7 +1289,7 @@ function parentFinance(){
   var bal=childBalance(ch.id);
   return '<div class="toolbar"><div><h2 style="font-size:22px">Финансы</h2><span class="note">Оплата фиксируется администратором после поступления средств на счёт центра.</span></div></div>'+childSwitcherHTML()+
   '<div class="kpis" style="margin-top:14px">'+kpi(money(bal.due),"К оплате","неоплаченные счета") + kpi(money(bal.paid),"Оплачено","история ниже") + kpi(bal.upcoming,"Занятий впереди","по расписанию") + kpi(bal.invoices.length,"Счетов всего","")+'</div>'+
-  '<div class="panel"><h3>Счета и история платежей</h3>'+(bal.invoices.length?bal.invoices.slice().sort(function(a,b){return (b.paidTs||b.ts||0)-(a.paidTs||a.ts||0);}).map(function(i){return '<div class="rowline"><div class="grow"><b>'+esc(i.title)+' · '+money(i.amount)+'</b><span>'+(i.status==="paid"?("Оплачено "+esc(fmtDateShort(i.paidAt||""))+" · "+esc(i.method||"")):("Срок: "+esc(i.due?fmtDateShort(i.due):"—")))+'</span></div>'+statusChip(i.status)+(i.status!=="paid"?'<button class="mini-btn gold" data-action="parent-paid-notice" data-id="'+i.id+'">Я оплатил(а)</button>':"")+'</div>';}).join(""):emptyBox("Счетов пока нет. Администратор выставит счёт после зачисления."))+'</div>';
+  '<div class="panel"><h3>Счета и история платежей</h3>'+(bal.invoices.length?bal.invoices.slice().sort(function(a,b){return (b.paidTs||b.ts||0)-(a.paidTs||a.ts||0);}).map(function(i){return '<div class="rowline"><div class="grow clickable" data-action="open-invoice" data-id="'+i.id+'"><b>'+esc(i.title)+' · '+money(i.amount)+'</b><span>'+(i.status==="paid"?("Оплачено "+esc(fmtDateShort(i.paidAt||""))+" · "+esc(i.method||"")):("Срок: "+esc(i.due?fmtDateShort(i.due):"—")))+'</span></div>'+statusChip(i.status)+(i.status!=="paid"?'<button class="mini-btn gold" data-action="parent-paid-notice" data-id="'+i.id+'">Я оплатил(а)</button>':"")+'</div>';}).join(""):emptyBox("Счетов пока нет. Администратор выставит счёт после зачисления."))+'</div>';
 }
 function openAbsenceModal(){
   var ch=currentChild();if(!ch){toast("Сначала выберите ребёнка",true);return;}
@@ -1241,7 +1309,7 @@ function teacherToday(){
   var t=byId("teachers",UI.teacherId);if(!t)return emptyBox("Педагог не выбран.");
   var today=teacherLessons().filter(function(l){return l.date===todayStr()&&l.status!=="cancelled";});
   var soon=teacherLessons().filter(function(l){return l.date>=todayStr()&&l.status!=="cancelled";}).slice(0,8);
-  function row(l){var g=lessonGroup(l);return '<div class="lrow"><div class="time">'+esc(l.start||"")+(l.end?'–'+esc(l.end):"")+'</div><div class="what"><b>'+esc(lessonTitle(l))+'</b><span>'+esc(fmtDate(l.date))+' · '+esc(l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—"))+' · учеников: '+groupCount(l.groupId)+'</span></div>'+statusChip(l.status)+'<button class="mini-btn primary" data-action="open-attendance" data-id="'+l.id+'">Открыть занятие</button></div>';}
+  function row(l){var g=lessonGroup(l);return '<div class="lrow"><div class="time">'+esc(l.start||"")+(l.end?'–'+esc(l.end):"")+'</div><div class="what clickable" data-action="open-lesson" data-id="'+l.id+'"><b>'+esc(lessonTitle(l))+'</b><span>'+esc(fmtDate(l.date))+' · '+esc(l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—"))+' · учеников: '+groupCount(l.groupId)+'</span></div>'+statusChip(l.status)+'<button class="mini-btn primary" data-action="open-attendance" data-id="'+l.id+'">Открыть занятие</button></div>';}
   return '<div class="toolbar"><div><h2 style="font-size:22px">Сегодня</h2><span class="note">'+esc(t.name)+' · '+esc(t.spec||"")+'</span></div></div>'+
   '<div class="kpis">'+kpi(today.length,"Занятий сегодня","") + kpi(DB.groups.filter(function(g){return String(g.teacherId)===String(t.id);}).length,"Мои группы","") + kpi(soon.length,"Ближайших занятий","") + kpi(unreadFor("teacher",t.id),"Непрочитанных","уведомлений")+'</div>'+
   '<h3 style="margin-top:22px">Расписание на сегодня</h3>'+(today.length?today.map(row).join(""):emptyBox("На сегодня занятий нет."))+
@@ -1249,7 +1317,7 @@ function teacherToday(){
   '<div class="panel"><h3>Новые уведомления</h3>'+(latestNotifications("teacher",t.id,6)||emptyBox("Нет новых уведомлений."))+'</div>';
 }
 function teacherSchedule(){
-  var ls=teacherLessons();return '<div class="toolbar"><div><h2 style="font-size:22px">Моё расписание</h2></div></div>'+(ls.length?ls.map(function(l){var g=lessonGroup(l);return '<div class="lrow"><div class="time">'+esc(fmtDateShort(l.date))+'<br><span style="font-size:13px;color:var(--mut)">'+esc(l.start||"")+'</span></div><div class="what"><b>'+esc(lessonTitle(l))+'</b><span>'+esc(l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—"))+' · учеников: '+groupCount(l.groupId)+'</span></div>'+statusChip(l.status)+'<button class="mini-btn primary" data-action="open-attendance" data-id="'+l.id+'">Занятие</button></div>';}).join(""):emptyBox("Занятий пока нет."));
+  var ls=teacherLessons();return '<div class="toolbar"><div><h2 style="font-size:22px">Моё расписание</h2></div></div>'+(ls.length?ls.map(function(l){var g=lessonGroup(l);return '<div class="lrow"><div class="time">'+esc(fmtDateShort(l.date))+'<br><span style="font-size:13px;color:var(--mut)">'+esc(l.start||"")+'</span></div><div class="what clickable" data-action="open-lesson" data-id="'+l.id+'"><b>'+esc(lessonTitle(l))+'</b><span>'+esc(l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—"))+' · учеников: '+groupCount(l.groupId)+'</span></div>'+statusChip(l.status)+'<button class="mini-btn primary" data-action="open-attendance" data-id="'+l.id+'">Занятие</button></div>';}).join(""):emptyBox("Занятий пока нет."));
 }
 function teacherGroups(){
   var gs=DB.groups.filter(function(g){return String(g.teacherId)===String(UI.teacherId);});
@@ -1257,25 +1325,144 @@ function teacherGroups(){
   return '<div class="toolbar"><div><h2 style="font-size:22px">Мои группы</h2></div></div><div class="cards">'+gs.map(function(g){var p=programOfGroup(g);var kids=groupChildren(g.id);return '<div class="ecard"><h3>'+esc(g.name)+'</h3><div class="sub"><div><b>Программа:</b> '+esc(p?p.name:"—")+'</div><div><b>Учеников:</b> '+kids.length+(g.capacity?' из '+g.capacity:"")+'</div><div style="margin-top:8px">'+kids.map(function(k){return '<button class="mini-btn" style="margin:2px" data-action="child-card" data-id="'+k.id+'">'+esc(k.name)+'</button>';}).join("")+'</div></div><div class="acts"><button class="mini-btn" data-action="group-detail" data-id="'+g.id+'">Подробнее</button></div></div>';}).join("")+'</div>';
 }
 
+function openProgramDetail(id){
+  var pr=byId("programs",id);if(!pr){toast("Программа не найдена",true);return;}
+  var gs=DB.groups.filter(function(g){return String(g.programId)===String(pr.id)&&g.status!=="closed";});
+  var places=placesLeftProgram(pr);var teach=pr.teacherId?collName("teachers",pr.teacherId):"";
+  var sub=[pr.age||"",teach].filter(Boolean).join(" · ");
+  var rows='';
+  rows+='<div class="note" style="line-height:1.7">'+(pr.desc?esc(pr.desc)+'<br>':'')+(pr.goal?'<b>Результат:</b> '+esc(pr.goal)+'<br>':'')+(pr.duration?'<b>Длительность:</b> '+esc(pr.duration)+(pr.lessonsCount?' · '+esc(pr.lessonsCount)+' занят.':'')+'<br>':'')+'<b>Стоимость:</b> '+(pr.price?esc(pr.price):'уточняйте у директора')+(places!=null?'<br><b>Свободных мест:</b> '+places:'')+'</div>';
+  var grows=gs.length?gs.map(function(g){var cnt=groupCount(g.id);var free=Number(g.capacity)>0?Math.max(0,Number(g.capacity)-cnt):null;var right='';
+    if(UI.app==="director")right='<button class="mini-btn" data-action="group-detail" data-id="'+g.id+'">Группа</button>';
+    else if(UI.app==="parent")right=(free===0?'<span class="chip red">Мест нет</span>':'<button class="mini-btn gold" data-action="parent-enroll" data-program="'+pr.id+'" data-group="'+g.id+'">Записаться</button>');
+    return '<div class="rowline"><div class="grow"><b>'+esc(g.name)+'</b><span>'+esc(g.teacherId?collName("teachers",g.teacherId):"педагог уточняется")+' · '+(free===null?"места уточняйте":("свободно: "+free+' из '+g.capacity))+'</span></div>'+right+'</div>';}).join("")
+    :'<p class="note">Группы уточняются — администратор подберёт группу под возраст ребёнка.</p>';
+  var acts='<button type="button" class="mini-btn" data-close-modal>Закрыть</button>';
+  if(UI.app==="public")acts+='<button type="button" class="mini-btn gold" data-action="program-book-public" data-id="'+pr.id+'">Перейти к записи</button>';
+  else if(UI.app==="parent"&&!gs.length)acts+='<button type="button" class="mini-btn gold" data-action="parent-enroll" data-program="'+pr.id+'" data-group="">Оставить заявку</button>';
+  else if(UI.app==="director")acts+='<button type="button" class="mini-btn gold" data-action="edit-entity" data-coll="programs" data-id="'+pr.id+'">Редактировать</button>';
+  openPanel('<div>'+(pr.photo?'<img src="'+esc(pr.photo)+'" alt="" style="width:100%;border-radius:6px;border:1px solid var(--line);display:block;margin-bottom:12px">':'')+modalHead(pr.name,sub)+rows+'<label class="fl">Группы ('+gs.length+')</label>'+grows+'<div class="m-acts">'+acts+'</div></div>',{type:'program',id:pr.id});
+}
+function openTeacherDetail(id){
+  var t=byId("teachers",id);if(!t){toast("Педагог не найден",true);return;}
+  var gs=DB.groups.filter(function(g){return String(g.teacherId)===String(t.id);});
+  var ls=DB.lessons.filter(function(l){var g=lessonGroup(l);return String(l.teacherId||(g&&g.teacherId))===String(t.id)&&l.status!=="cancelled"&&l.date>=todayStr();}).sort(function(a,b){return (a.date+a.start).localeCompare(b.date+b.start);}).slice(0,8);
+  var head=(t.photo?'<img src="'+esc(t.photo)+'" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block;margin-bottom:12px">':"")+modalHead(t.name,t.spec||"Педагог центра");
+  var info='<div class="note" style="line-height:1.7">'+(t.bio?esc(t.bio)+'<br>':'')+(t.phone?'<b>Телефон:</b> '+esc(t.phone)+'<br>':'')+'<b>Групп:</b> '+gs.length+' · <b>Ближайших занятий:</b> '+ls.length+'</div>';
+  var grows=gs.length?gs.map(function(g){var pr=programOfGroup(g);return '<div class="rowline"><div class="grow"><b>'+esc(g.name)+'</b><span>'+esc(pr?pr.name:"")+' · учеников: '+groupCount(g.id)+(g.capacity?' из '+g.capacity:'')+'</span></div><button class="mini-btn" data-action="group-detail" data-id="'+g.id+'">Группа</button></div>';}).join(""):'<p class="note">Групп пока не назначено.</p>';
+  var lrows=ls.length?ls.map(function(l){return '<div class="rowline"><div class="grow clickable" data-action="open-lesson" data-id="'+l.id+'"><b>'+esc(fmtDateShort(l.date))+' · '+esc(l.start||"")+'</b><span>'+esc(lessonTitle(l))+'</span></div><button class="mini-btn" data-action="open-lesson" data-id="'+l.id+'">Занятие</button></div>';}).join(""):'<p class="note">Ближайших занятий нет.</p>';
+  var acts='<button type="button" class="mini-btn" data-close-modal>Закрыть</button>'+(UI.app==="director"?'<button type="button" class="mini-btn gold" data-action="edit-entity" data-coll="teachers" data-id="'+t.id+'">Редактировать</button>':"");
+  openPanel('<div>'+head+info+'<label class="fl">Группы педагога</label>'+grows+'<label class="fl">Ближайшие занятия</label>'+lrows+'<div class="m-acts">'+acts+'</div></div>',{type:'teacher',id:t.id});
+}
+function openParentDetail(id){
+  var par=byId("parents",id);if(!par){toast("Родитель не найден",true);return;}
+  var kids=DB.children.filter(function(c){return String(c.parentId)===String(par.id);});
+  var apps=DB.applications.filter(function(a){return String(a.parentId||"")===String(par.id);}).sort(function(a,b){return b.ts-a.ts;}).slice(0,8);
+  var invs=DB.invoices.filter(function(i){var ch=byId("children",i.childId);return ch&&String(ch.parentId)===String(par.id);}).sort(function(a,b){return (b.paidTs||b.ts||0)-(a.paidTs||a.ts||0);}).slice(0,8);
+  var kidRows=kids.length?kids.map(function(k){var bal=childBalance(k.id);return '<div class="rowline"><div class="grow"><b>'+esc(k.name)+'</b><span>'+esc(ageOf(k))+' · к оплате: '+money(bal.due)+'</span></div><button class="mini-btn" data-action="child-card" data-id="'+k.id+'">Карточка</button></div>';}).join(""):'<p class="note">Детей пока нет.</p>';
+  var appRows=apps.length?apps.map(function(a){return '<div class="rowline"><div class="grow"><b>'+esc(a.childName||"Заявка")+'</b><span>'+esc(a.programName||"")+'</span></div>'+statusChip(a.stage)+'<button class="mini-btn" data-action="open-application" data-id="'+a.id+'">Открыть</button></div>';}).join(""):'<p class="note">Заявок нет.</p>';
+  var invRows=invs.length?invs.map(function(i){var ch=byId("children",i.childId);return '<div class="rowline"><div class="grow clickable" data-action="open-invoice" data-id="'+i.id+'"><b>'+esc(i.title)+' · '+money(i.amount)+'</b><span>'+esc(ch?ch.name:"")+'</span></div>'+statusChip(i.status)+'<button class="mini-btn" data-action="open-invoice" data-id="'+i.id+'">Детали</button></div>';}).join(""):'<p class="note">Счетов нет.</p>';
+  var acts='<button type="button" class="mini-btn" data-close-modal>Закрыть</button>'+(UI.app==="director"?'<button type="button" class="mini-btn" data-action="new-entity" data-coll="children">+ Ребёнок</button><button type="button" class="mini-btn gold" data-action="edit-entity" data-coll="parents" data-id="'+par.id+'">Редактировать</button>':"");
+  openPanel('<div>'+modalHead(par.name,"Родитель")+'<div class="note" style="line-height:1.7"><b>Телефон:</b> '+esc(par.phone||"—")+'<br><b>Email:</b> '+esc(par.email||"—")+'</div><label class="fl">Дети ('+kids.length+')</label>'+kidRows+'<label class="fl">Заявки</label>'+appRows+'<label class="fl">Счета</label>'+invRows+'<div class="m-acts">'+acts+'</div></div>',{type:'parent',id:par.id});
+}
+function openLessonDetail(id){
+  var l=byId("lessons",id);if(!l){toast("Занятие не найдено",true);return;}
+  var g=lessonGroup(l);var pr=g?programOfGroup(g):null;
+  var teacher=l.teacherId?collName("teachers",l.teacherId):(g&&g.teacherId?collName("teachers",g.teacherId):"—");
+  var room=l.roomId?collName("rooms",l.roomId):(g&&g.roomId?collName("rooms",g.roomId):"—");
+  var kids=groupChildren(l.groupId);
+  var attMap={};DB.attendance.filter(function(a){return String(a.lessonId)===String(l.id);}).forEach(function(a){attMap[String(a.childId)]=a.status;});
+  var info='<div class="note" style="line-height:1.7"><b>Дата и время:</b> '+esc(fmtDate(l.date))+' · '+esc(l.start||"")+(l.end?'–'+esc(l.end):"")+'<br><b>Группа:</b> '+esc(g?g.name:"—")+(pr?' · '+esc(pr.name):"")+'<br><b>Педагог:</b> '+esc(teacher)+'<br><b>Кабинет:</b> '+esc(room)+(l.topic?'<br><b>Тема:</b> '+esc(l.topic):"")+'</div>';
+  var body="";
+  if(UI.app==="director"||UI.app==="teacher"){
+    body='<label class="fl">Ученики ('+kids.length+')</label>'+(kids.length?kids.map(function(k){return '<div class="rowline"><div class="grow"><b>'+esc(k.name)+'</b><span>'+esc(ageOf(k))+'</span></div>'+(attMap[String(k.id)]?statusChip(attMap[String(k.id)]):"")+'<button class="mini-btn" data-action="child-card" data-id="'+k.id+'">Карточка</button></div>';}).join(""):'<p class="note">Учеников в группе пока нет.</p>');
+  }else if(UI.app==="parent"){
+    var ch=currentChild();var own=ch&&kids.some(function(k){return String(k.id)===String(ch.id);});
+    body=own?'<label class="fl">Ваш ребёнок</label><div class="rowline"><div class="grow"><b>'+esc(ch.name)+'</b><span>'+(attMap[String(ch.id)]?"Отметка: "+esc(STATUS_LABEL[attMap[String(ch.id)]]||attMap[String(ch.id)]):"Отметка появится после занятия")+'</span></div>'+(attMap[String(ch.id)]?statusChip(attMap[String(ch.id)]):statusChip(l.status))+'</div>':"";
+  }
+  var acts='<button type="button" class="mini-btn" data-close-modal>Закрыть</button>';
+  if(UI.app==="director"){
+    acts+='<button type="button" class="mini-btn primary" data-action="open-attendance" data-id="'+l.id+'">Занятие / посещаемость</button>';
+    acts+='<button type="button" class="mini-btn" data-action="edit-entity" data-coll="lessons" data-id="'+l.id+'">Изменить</button>';
+    acts+=(l.status==="cancelled"?'<button type="button" class="mini-btn gold" data-action="restore-lesson" data-id="'+l.id+'">Вернуть в расписание</button>':'<button type="button" class="mini-btn danger" data-action="cancel-lesson" data-id="'+l.id+'">Отменить занятие</button>');
+  }else if(UI.app==="teacher"){
+    acts+='<button type="button" class="mini-btn primary" data-action="open-attendance" data-id="'+l.id+'">Открыть занятие</button>';
+  }else if(UI.app==="parent"){
+    var ch2=currentChild();if(ch2&&l.date>=todayStr()&&kids.some(function(k){return String(k.id)===String(ch2.id);}))acts+='<button type="button" class="mini-btn gold" data-action="parent-absence">Сообщить об отсутствии</button>';
+  }else if(UI.app==="public"&&pr){
+    acts+='<button type="button" class="mini-btn gold" data-action="program-book-public" data-id="'+pr.id+'">Перейти к записи</button>';
+  }
+  openPanel('<div>'+modalHead(lessonTitle(l),fmtDateShort(l.date)+' · '+(l.start||""))+'<div style="margin-bottom:10px">'+statusChip(l.status)+'</div>'+info+body+'<div class="m-acts">'+acts+'</div></div>',{type:'lesson',id:l.id});
+}
+function openInvoiceDetail(id){
+  var inv=byId("invoices",id);if(!inv){toast("Счёт не найден",true);return;}
+  var ch=byId("children",inv.childId);var g=inv.groupId?byId("groups",inv.groupId):null;var pr=inv.programId?byId("programs",inv.programId):(g?programOfGroup(g):null);
+  var info='<div class="note" style="line-height:1.7"><b>Сумма:</b> '+money(inv.amount)+'<br><b>Ребёнок:</b> '+esc(ch?ch.name:"—")+(pr?'<br><b>Программа:</b> '+esc(pr.name):"")+(g?'<br><b>Группа:</b> '+esc(g.name):"")+'<br><b>Срок оплаты:</b> '+(inv.due?esc(fmtDateShort(inv.due)):"—")+(inv.status==="paid"?'<br><b>Оплачено:</b> '+esc(inv.paidAt?fmtDateShort(inv.paidAt):"—")+' · '+esc(inv.method||"оплата зафиксирована администратором"):"")+'</div>';
+  var acts='<button type="button" class="mini-btn" data-close-modal>Закрыть</button>';
+  if(UI.app==="director"&&inv.status!=="paid")acts+='<button type="button" class="mini-btn gold" data-action="pay-invoice" data-id="'+inv.id+'">Фиксировать оплату</button>';
+  if(UI.app==="parent"&&inv.status!=="paid")acts+='<button type="button" class="mini-btn gold" data-action="parent-paid-notice" data-id="'+inv.id+'">Я оплатил(а)</button>';
+  if(UI.app==="director"&&ch)acts+='<button type="button" class="mini-btn" data-action="child-card" data-id="'+ch.id+'">Карточка ребёнка</button>';
+  openPanel('<div>'+modalHead(inv.title,money(inv.amount))+'<div style="margin-bottom:10px">'+statusChip(inv.status)+'</div>'+info+'<div class="m-acts">'+acts+'</div></div>',{type:'invoice',id:inv.id});
+}
+function openMessageDetail(id){
+  var m=DB.messages.filter(function(x){return String(x.id)===String(id);})[0];if(!m)return;
+  function who(role,mid){return role==="parent"?collName("parents",mid,"Родитель"):role==="teacher"?collName("teachers",mid,"Педагог"):"Администрация";}
+  var to=m.toId==="all"?"всем родителям":who(m.toRole,m.toId);
+  var acts='<button type="button" class="mini-btn" data-close-modal>Закрыть</button>';
+  if(m.childId&&UI.app!=="public")acts+='<button type="button" class="mini-btn gold" data-action="child-card" data-id="'+m.childId+'">Карточка ребёнка</button>';
+  openPanel('<div>'+modalHead("Сообщение",new Date(m.ts).toLocaleString("ru-RU"))+'<div class="note" style="line-height:1.7"><b>От:</b> '+esc(who(m.fromRole,m.fromId))+'<br><b>Кому:</b> '+esc(to)+'</div><div class="hint-box">'+esc(m.text)+'</div><div class="m-acts">'+acts+'</div></div>',{type:'message',id:m.id});
+}
+function openNotification(id){
+  var n=DB.notifications.filter(function(x){return String(x.id)===String(id);})[0];if(!n)return;
+  var k=userKey(UI.app,UI.app==="parent"?UI.parentId:UI.app==="teacher"?UI.teacherId:"director");
+  n.read=n.read||{};n.read[k]=1;save();renderSection();
+  var L=n.link||(n.childId?{type:"child",id:n.childId}:null);
+  if(L){
+    if(L.type==="lesson"){openLessonDetail(L.id);return;}
+    if(L.type==="invoice"){openInvoiceDetail(L.id);return;}
+    if(L.type==="application"&&UI.app==="director"){openApplication(L.id);return;}
+    if(L.type==="child"&&UI.app!=="public"){openChildCard(L.id);return;}
+    if(L.type==="messages"){setSection("messages");return;}
+  }
+  toast(n.title+" — "+n.text);
+}
+function openEntityDetail(coll,id){
+  if(coll==="parents")return openParentDetail(id);
+  if(coll==="teachers")return openTeacherDetail(id);
+  if(coll==="programs")return openProgramDetail(id);
+  if(coll==="groups")return openGroupDetail(id);
+  if(coll==="children")return openChildCard(id);
+  if(coll==="lessons")return openLessonDetail(id);
+  if(coll==="invoices")return openInvoiceDetail(id);
+  var sch=SCHEMAS[coll];if(!sch)return;var it=byId(sch.coll,id);if(!it)return;
+  var rows=sch.fields.map(function(f){var v=it[f.k];if(v===""||v==null)return "";var lab=f.label.split(" (")[0];var val=v;
+    if(f.type==="checkbox")val=v?"Да":"Нет";
+    else if(f.type==="select"&&f.ref)val=collName(f.ref,v);
+    else if(f.type==="select"&&f.opts){var o=f.opts.filter(function(x){return String(x[0])===String(v);})[0];val=o?o[1]:v;}
+    else if(f.k==="amount")val=money(v);
+    return '<div class="rowline"><div class="grow"><b>'+esc(lab)+'</b><span>'+esc(String(val))+'</span></div></div>';}).join("");
+  var acts='<button type="button" class="mini-btn" data-close-modal>Закрыть</button>'+(UI.app==="director"?'<button type="button" class="mini-btn danger" data-action="delete-entity" data-coll="'+coll+'" data-id="'+it.id+'">Удалить</button><button type="button" class="mini-btn gold" data-action="edit-entity" data-coll="'+coll+'" data-id="'+it.id+'">Редактировать</button>':"");
+  openPanel('<div>'+modalHead(it[sch.titleField]||"Запись",sch.title)+(it.status?' <div style="margin-bottom:8px">'+statusChip(it.status)+'</div>':"")+rows+'<div class="m-acts">'+acts+'</div></div>',{type:'entity',coll:coll,id:it.id});
+}
 /* ================= detail modals ================= */
 function openGroupDetail(id){
   var g=byId("groups",id);if(!g)return;var p=programOfGroup(g);var kids=groupChildren(id);
   var lessons=DB.lessons.filter(function(l){return String(l.groupId)===String(id);}).sort(function(a,b){return (a.date+a.start).localeCompare(b.date+b.start);}).slice(0,8);
-  openModal(modalHead(g.name,(p?p.name+" · ":"")+(g.teacherId?collName("teachers",g.teacherId):"педагог не назначен")+" · "+(g.roomId?collName("rooms",g.roomId):"кабинет не назначен"))+
+  openPanel(modalHead(g.name,(p?p.name+" · ":"")+(g.teacherId?collName("teachers",g.teacherId):"педагог не назначен")+" · "+(g.roomId?collName("rooms",g.roomId):"кабинет не назначен"))+
   '<label class="fl">Состав группы ('+kids.length+(g.capacity?' из '+g.capacity:"")+')</label>'+
   (kids.length?kids.map(function(k){return '<div class="rowline"><div class="grow"><b>'+esc(k.name)+'</b><span>'+esc(ageOf(k))+'</span></div><button class="mini-btn" data-action="child-card" data-id="'+k.id+'">Карточка</button></div>';}).join(""):'<p class="note">Учеников пока нет.</p>')+
-  '<label class="fl">Ближайшие занятия</label>'+(lessons.length?lessons.map(function(l){return '<div class="rowline"><div class="grow"><b>'+esc(fmtDateShort(l.date))+' · '+esc(l.start||"")+'</b><span>'+esc(l.topic||"")+'</span></div>'+statusChip(l.status)+'</div>';}).join(""):'<p class="note">Занятий нет.</p>')+
+  '<label class="fl">Ближайшие занятия</label>'+(lessons.length?lessons.map(function(l){return '<div class="rowline"><div class="grow clickable" data-action="open-lesson" data-id="'+l.id+'"><b>'+esc(fmtDateShort(l.date))+' · '+esc(l.start||"")+'</b><span>'+esc(l.topic||"")+'</span></div>'+statusChip(l.status)+'</div>';}).join(""):'<p class="note">Занятий нет.</p>')+
   '<div class="m-acts"><button type="button" class="mini-btn" data-close-modal>Закрыть</button></div>');
 }
 function openChildCard(id){
   var ch=byId("children",id);if(!ch)return;var par=byId("parents",ch.parentId);var groups=childGroups(id);var att=attendanceOfChild(id).sort(function(a,b){return b.ts-a.ts;}).slice(0,10);var bal=childBalance(id);
   var canFeedback=(UI.app==="director"||UI.app==="teacher");
-  openModal(modalHead(ch.name,(par?"Родитель: "+par.name+" · "+(par.phone||""):"")+" · "+ageOf(ch))+
-  '<div class="note" style="line-height:1.7"><b>Группы:</b> '+esc(groups.map(function(g){return g.name;}).join(", ")||"—")+'<br><b>Педагоги:</b> '+esc(groups.map(function(g){return g.teacherId?collName("teachers",g.teacherId):"";}).filter(Boolean).join(", ")||"—")+'<br><b>Финансы:</b> оплачено '+money(bal.paid)+', к оплате '+money(bal.due)+(ch.notes?'<br><b>Заметка родителю:</b> '+esc(ch.notes):"")+'</div>'+
-  '<label class="fl">История посещаемости</label>'+(att.length?att.map(function(a){var l=byId("lessons",a.lessonId);return '<div class="rowline"><div class="grow"><b>'+esc(l?lessonTitle(l):"Занятие")+'</b><span>'+esc(l?fmtDateShort(l.date):"")+'</span></div>'+statusChip(a.status)+'</div>';}).join(""):'<p class="note">Отметок пока нет.</p>')+
+  openPanel(modalHead(ch.name,(par?"Родитель: "+par.name+" · "+(par.phone||""):"")+" · "+ageOf(ch))+
+  '<div class="note" style="line-height:1.7"><b>Группы:</b> '+(groups.length?groups.map(function(g){return ' <button class="mini-btn" data-action="group-detail" data-id="'+g.id+'">'+esc(g.name)+'</button>';}).join(""):" —")+'<br><b>Педагоги:</b> '+esc(groups.map(function(g){return g.teacherId?collName("teachers",g.teacherId):"";}).filter(Boolean).join(", ")||"—")+'<br><b>Финансы:</b> оплачено '+money(bal.paid)+', к оплате '+money(bal.due)+(ch.notes?'<br><b>Заметка родителю:</b> '+esc(ch.notes):"")+'</div>'+
+  '<label class="fl">История посещаемости</label>'+(att.length?att.map(function(a){var l=byId("lessons",a.lessonId);return '<div class="rowline"><div class="grow"><b>'+esc(l?lessonTitle(l):"Занятие")+'</b><span>'+esc(l?fmtDateShort(l.date):"")+'</span></div>'+statusChip(a.status)+(l?'<button class="mini-btn" data-action="open-lesson" data-id="'+l.id+'">Занятие</button>':"")+'</div>';}).join(""):'<p class="note">Отметок пока нет.</p>')+
   (canFeedback?'<label class="fl">Обратная связь родителю о прогрессе</label><textarea class="inp" id="childFeedback" placeholder="Что получается, что повторить дома..."></textarea>':"")+
   '<div class="m-acts"><button type="button" class="mini-btn" data-close-modal>Закрыть</button>'+(canFeedback?'<button type="button" class="mini-btn gold" id="sendChildFeedback">Отправить родителю</button>':"")+'</div>');
-  if(canFeedback)$("sendChildFeedback").onclick=function(){var tx=$("childFeedback").value.trim();if(!tx){toast("Напишите текст обратной связи",true);return;}sendMessage(UI.app==="teacher"?"teacher":"director",UI.app==="teacher"?UI.teacherId:"director","parent",ch.parentId,"По "+ch.name+": "+tx,ch.id);save();closeModal();toast("Обратная связь отправлена родителю ✓");};
+  if(canFeedback)$("sendChildFeedback").onclick=function(){var tx=$("childFeedback").value.trim();if(!tx){toast("Напишите текст обратной связи",true);return;}sendMessage(UI.app==="teacher"?"teacher":"director",UI.app==="teacher"?UI.teacherId:"director","parent",ch.parentId,"По "+ch.name+": "+tx,ch.id);save();closeModal(true);toast("Обратная связь отправлена родителю ✓");};
 }
 function openEnroll(id){
   var ch=byId("children",id);if(!ch)return;var cur={};DB.enrollments.filter(function(e){return String(e.childId)===String(id);}).forEach(function(e){cur[String(e.groupId)]=1;});
@@ -1305,7 +1492,7 @@ function messagesScreen(){
   return '<div class="toolbar"><div><h2 style="font-size:22px">Сообщения и уведомления</h2><span class="note">Внутренняя переписка платформы. Внешние каналы (Telegram/email родителям) подключаются отдельно.</span></div></div>'+
   '<div class="grid2"><div class="panel"><h3>Новое сообщение</h3><form id="msgForm"><label class="fl">Кому</label><select class="inp" name="to">'+recipientOpts+'</select><label class="fl">Текст</label><textarea class="inp" name="text" required placeholder="Напишите сообщение..."></textarea><button class="mini-btn gold" style="margin-top:12px" type="submit">Отправить</button></form>'+
   (role==="director"?'<div class="hint-box">Объявление всем родителям создаст уведомление каждому родителю в его кабинете.</div>':"")+'</div>'+
-  '<div class="panel"><h3>История</h3>'+(list.length?list.map(function(m){var from=m.fromRole==="parent"?collName("parents",m.fromId,"Родитель"):m.fromRole==="teacher"?collName("teachers",m.fromId,"Педагог"):"Администрация";var to=m.toId==="all"?"всем родителям":m.toRole==="parent"?collName("parents",m.toId,"родитель"):m.toRole==="teacher"?collName("teachers",m.toId,"педагог"):"администрации";return '<div class="msg"><div class="mh">'+new Date(m.ts).toLocaleString("ru-RU")+' · '+esc(from)+' → '+esc(to)+'</div><p>'+esc(m.text)+'</p></div>';}).join(""):emptyBox("Сообщений пока нет."))+'</div></div>'+
+  '<div class="panel"><h3>История</h3>'+(list.length?list.map(function(m){var from=m.fromRole==="parent"?collName("parents",m.fromId,"Родитель"):m.fromRole==="teacher"?collName("teachers",m.fromId,"Педагог"):"Администрация";var to=m.toId==="all"?"всем родителям":m.toRole==="parent"?collName("parents",m.toId,"родитель"):m.toRole==="teacher"?collName("teachers",m.toId,"педагог"):"администрации";return '<div class="msg clickable" data-action="open-message" data-id="'+m.id+'"><div class="mh">'+new Date(m.ts).toLocaleString("ru-RU")+' · '+esc(from)+' → '+esc(to)+'</div><p>'+esc(m.text)+'</p></div>';}).join(""):emptyBox("Сообщений пока нет."))+'</div></div>'+
   '<div class="panel"><h3>Уведомления</h3><div>'+(latestNotifications(role,role==="parent"?UI.parentId:role==="teacher"?UI.teacherId:"director",12)||emptyBox("Нет уведомлений."))+'</div></div>';
 }
 function bindMessages(){
@@ -1335,19 +1522,27 @@ document.addEventListener("click",function(e){
   else if(act==="new-entity")openEntity(coll,null);
   else if(act==="edit-entity")openEntity(coll,id);
   else if(act==="delete-entity")deleteEntity(coll,id);
-  else if(act==="open-attendance"){UI.attLessonId=id;UI.section="attendance";renderWorkspace();}
+  else if(act==="open-attendance"){closeAllWindows();UI.attLessonId=id;UI.section="attendance";renderWorkspace();}
   else if(act==="back-schedule")setSection(UI.app==="teacher"?"today":"schedule");
-  else if(act==="cancel-lesson"){var l=byId("lessons",id);if(l&&confirm("Отменить занятие? Родители группы и педагог получат уведомление.")){l.status="cancelled";var g=lessonGroup(l);var tname=lessonTitle(l)+" · "+fmtDateShort(l.date)+" "+(l.start||"");notifyParentsOfGroup(l.groupId,"Занятие отменено",tname);var tt=l.teacherId||(g&&g.teacherId);if(tt)notify("teacher",tt,"Занятие отменено",tname);save();toast("Занятие отменено");renderPublic();renderSection();}}
-  else if(act==="restore-lesson"){var l2=byId("lessons",id);if(l2){l2.status="scheduled";save();toast("Занятие возвращено в расписание");renderPublic();renderSection();}}
+  else if(act==="cancel-lesson"){var l=byId("lessons",id);if(l){openConfirm({title:"Отменить занятие?",text:lessonTitle(l)+" · "+fmtDateShort(l.date)+" "+(l.start||"")+". Родители группы и педагог получат уведомление.",confirmText:"Отменить занятие",danger:true,onConfirm:function(){l.status="cancelled";var g=lessonGroup(l);var tname=lessonTitle(l)+" · "+fmtDateShort(l.date)+" "+(l.start||"");notifyParentsOfGroup(l.groupId,"Занятие отменено",tname,"",{type:"lesson",id:l.id});var tt=l.teacherId||(g&&g.teacherId);if(tt)notify("teacher",tt,"Занятие отменено",tname,"",{type:"lesson",id:l.id});save();closeAllWindows();toast("Занятие отменено");renderPublic();renderSection();}});}}
+  else if(act==="restore-lesson"){var l2=byId("lessons",id);if(l2){l2.status="scheduled";save();closeAllWindows();toast("Занятие возвращено в расписание");renderPublic();renderSection();}}
   else if(act==="open-application")openApplication(id);
   else if(act==="group-detail")openGroupDetail(id);
   else if(act==="child-card")openChildCard(id);
   else if(act==="open-enroll")openEnroll(id);
   else if(act==="pay-invoice")openPayModal(id);
-  else if(act==="parent-paid-notice"){var inv=byId("invoices",id);if(inv){notify("director","director","Родитель сообщил об оплате",inv.title+" · "+money(inv.amount)+" · ожидает фиксации администратором",inv.childId);save();toast("Сообщение отправлено администратору. Оплату зафиксирует центр после поступления средств.");renderSection();}}
+  else if(act==="parent-paid-notice"){var inv=byId("invoices",id);if(inv){notify("director","director","Родитель сообщил об оплате",inv.title+" · "+money(inv.amount)+" · ожидает фиксации администратором",inv.childId,{type:"invoice",id:inv.id});save();closeAllWindows();toast("Сообщение отправлено администратору. Оплату зафиксирует центр после поступления средств.");renderSection();}}
   else if(act==="parent-absence")openAbsenceModal();
   else if(act==="parent-add-child")openAddChild();
   else if(act==="parent-enroll")openParentEnroll(el.getAttribute("data-program"),el.getAttribute("data-group"));
+  else if(act==="open-lesson")openLessonDetail(id);
+  else if(act==="open-program")openProgramDetail(id);
+  else if(act==="open-teacher-detail")openTeacherDetail(id);
+  else if(act==="open-entity-detail")openEntityDetail(coll,id);
+  else if(act==="open-invoice")openInvoiceDetail(id);
+  else if(act==="open-message")openMessageDetail(id);
+  else if(act==="open-notif")openNotification(id);
+  else if(act==="program-book-public"){closeAllWindows();if($("bkProgram")){$("bkProgram").value=id;fillBookingGroups(id,"");$("booking").scrollIntoView({behavior:"smooth"});}}
   else if(act==="read-notif"){var n=byId("notifications",id);if(n){n.read=n.read||{};n.read[userKey(UI.app,UI.app==="parent"?UI.parentId:UI.app==="teacher"?UI.teacherId:"director")]=1;save();renderWorkspace();}}
   else if(act==="export-apps"){downloadCSV("applications.csv",[["Дата","Родитель","Ребёнок","Телефон","Программа","Этап","Ответственный"]].concat(DB.applications.map(function(a){return [new Date(a.ts).toLocaleString("ru-RU"),a.parentName||"",a.childName||"",a.phone||"",a.programName||"",STAGES[a.stage]||a.stage,a.responsible||""];})));toast("Файл заявок скачан");}
   else if(act==="export-invoices"){downloadCSV("invoices.csv",[["Название","Ребёнок","Сумма","Статус","Срок","Оплачено","Способ"]].concat(DB.invoices.map(function(i){var ch=byId("children",i.childId);return [i.title,ch?ch.name:"",i.amount,i.status,i.due||"",i.paidAt||"",i.method||""];})));toast("Файл счетов скачан");}
@@ -1368,7 +1563,7 @@ $("bookForm").addEventListener("submit",function(e){
   if(!childName){toast("Укажите имя ребёнка",true);return;}
   var prog=byId("programs",$("bkProgram").value);var grp=byId("groups",$("bkGroup").value);
   var app={id:uid(),ts:Date.now(),stage:"new",parentName:parentName,childName:childName,ageText:$("bkAge").value.trim(),phone:phone,programName:prog?prog.name:"",groupId:grp?grp.id:"",when:$("bkWhen").value.trim(),comment:$("bkComment").value.trim(),responsible:"",delivered:[],history:[{ts:Date.now(),text:"Заявка создана на сайте"}]};
-  DB.applications.unshift(app);notify("director","director","Новая заявка с сайта",leadTextPlain(app).replace(/\n/g," · "));save();
+  DB.applications.unshift(app);notify("director","director","Новая заявка с сайта",leadTextPlain(app).replace(/\n/g," · "),"",{type:"application",id:app.id});save();
   var box=$("bookSuccess");box.classList.remove("hidden");box.innerHTML="<b>Заявка принята!</b> Номер заявки: <b>"+esc(String(app.id).slice(-6))+"</b>. Ирина перезвонит вам в рабочее время на номер "+esc(phone)+" и подтвердит запись. Статус заявки появится в кабинете администрации.";
   e.target.reset();fillBookingGroups("","");
   deliverApplication(app).then(function(){renderPublic();});
