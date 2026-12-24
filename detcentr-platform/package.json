@@ -1,0 +1,10 @@
+{
+  "name": "detcentr-sila-prityazheniya",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Детский центр «Сила Притяжения» (СПб) — сайт-кабинет с записью и Web Push",
+  "dependencies": {
+    "web-push": "^3.6.7",
+    "pg": "^8.12.0"
+  }
+}
